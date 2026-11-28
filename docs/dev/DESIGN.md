@@ -134,6 +134,6 @@ Set the messenger's `speechModels` to `parakeet-v3`.
   and how long a file's message takes to show. `messages link` asks for the remembered account before connecting, so
   on `SLACK_TOKEN` alone it works only after one other command has saved the account.
 - **Hidden and refused:** what Slack has no primitive for is in `SLACK.never`. Sessions and folders are in `lacks`
-  instead, since `never` would leave `account sessions` and `chats folders` in sight with nothing under them.
+  instead, since `never` would leave `account devices` and `chats folders` in sight with nothing under them.
 
 ## Open questions for the owner

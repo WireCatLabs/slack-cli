@@ -1,13 +1,13 @@
 import { CliError } from "@wirecat/cli-base"
-import type { ProviderEntry } from "@wirecat/cli-core"
 import {
   environmentOf,
   type Messenger,
   openAppStore,
   ProfileTokenStore,
+  type ProviderEntry,
   recalledAccount,
   rememberAccount,
-} from "@wirecat/cli-core/cli"
+} from "@wirecat/cli-core"
 import type { Command } from "commander"
 import { configuration, type SlackSettings, THREAD_WINDOW_DAYS } from "./config.js"
 import { PACE, type ServiceEnvironment, slackFor, tokenFromEnvironment, tokenOf } from "./context.js"

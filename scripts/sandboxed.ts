@@ -27,6 +27,9 @@ const run = spawnSync(command, args, {
     XDG_CACHE_HOME: join(home, ".cache"),
     MESSAGING_STORE: join(home, "store.db"),
     WIRECAT_STATE_DIR: join(home, "wirecat"),
+    SLACK_CONFIG_DIR: join(home, "slack", "config"),
+    SLACK_STATE_DIR: join(home, "slack", "state"),
+    SLACK_CACHE_DIR: join(home, "slack", "cache"),
     SLACK_NO_UPDATE_CHECK: "1",
     // A throwaway HOME does not hide the keyring: D-Bus still reaches it.
     DBUS_SESSION_BUS_ADDRESS: "disabled:",

@@ -1,5 +1,4 @@
-import type { Message } from "@wirecat/cli-core"
-import type { ThreadRefresh, ThreadRoot } from "@wirecat/cli-core/cli"
+import type { Message, ThreadRefresh, ThreadRoot } from "@wirecat/cli-core"
 import type { SlackClient } from "./client.js"
 import { byTs, DAY, historyAnswer, nextCursor, timeOf, tsOf, type WireMessage } from "./map.js"
 

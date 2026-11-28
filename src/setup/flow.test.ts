@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs"
 import { memoryKeyring } from "@wirecat/cli-base"
-import { ProfileTokenStore, plainSetupText, setupProblems } from "@wirecat/cli-core/cli"
+import { ProfileTokenStore, plainSetupText, setupProblems } from "@wirecat/cli-core"
 import { describe, expect, it } from "vitest"
 import { configuration } from "../config.js"
 import { IDENTITY } from "../identity.js"

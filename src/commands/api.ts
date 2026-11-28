@@ -1,7 +1,7 @@
 import { CliError } from "@wirecat/cli-base"
 import { apiCommandPath } from "@wirecat/cli-base/codegen"
 import { retrying } from "@wirecat/cli-base/http"
-import { environmentOf, hostsFetch, serviceApiCommand } from "@wirecat/cli-core/cli"
+import { environmentOf, hostsFetch, serviceApiCommand } from "@wirecat/cli-core"
 import type { Command } from "commander"
 import { API, configuration } from "../config.js"
 import { contextOf, pacerFor, type ServiceEnvironment, tokenOf } from "../context.js"

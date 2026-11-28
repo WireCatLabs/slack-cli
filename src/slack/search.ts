@@ -1,5 +1,4 @@
-import type { Chat, MessageHit, Page } from "@wirecat/cli-core"
-import type { ServerQuery } from "@wirecat/cli-core/cli"
+import type { Chat, MessageHit, Page, ServerQuery } from "@wirecat/cli-core"
 import * as v from "valibot"
 import type { SlackClient } from "./client.js"
 import { type Conversation, DAY, peopleIn, type WireMessage, wireMessage } from "./map.js"
