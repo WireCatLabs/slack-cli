@@ -2,6 +2,23 @@
 
 Notable changes to `@wirecat/slack-cli`. One section per version, newest first.
 
+## 0.5.0 — 28.11.2026
+
+### Added
+
+- **WireCat Desktop reads what it needs for slk from slk itself.** The manifest (`slk --wcat-describe`) now names the
+  MCP server's port (8755) and the way to sign in (the User OAuth Token, typed on stdin). Desktop's own list stays
+  only as a fallback. From cli-base 1.2.0 (was 1.0.0).
+
+### Fixed
+
+- **The docs say what an agent may change over MCP, and how to stop it.** Settings list the write keys and their
+  `ask` default, and show `permissions.messages.send deny` and `mcp serve --permission`. Use it covers the inbox,
+  threads, search and replies; troubleshooting adds the Slack errors (a bot token, admin approval,
+  `chat.not-joined`, `missing` in the inbox).
+- **slack's package is smaller: it no longer carries its own copy of cli-core.** Built on @wirecat/cli-core 3.0.0
+  and @wirecat/cli-base 2.1.0. Needed for the WireCat store version 79 (memo became wcat).
+
 ## 0.4.0 — 27.11.2026
 
 ### Changed — may break callers
