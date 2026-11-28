@@ -1,4 +1,4 @@
-import { rememberAccount } from "@wirecat/cli-core/cli"
+import { rememberAccount } from "@wirecat/cli-core"
 import { IDENTITY } from "../identity.js"
 import { AUTH_TEST, type FakeMessage, type FakeWorkspace } from "./fake-slack.js"
 

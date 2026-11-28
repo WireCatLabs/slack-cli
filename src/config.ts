@@ -1,11 +1,11 @@
 import {
   type Configuration,
   commandPermissions,
+  levelFor,
   serviceApiOperations,
   serviceApiPermissions,
   settingsFor,
-} from "@wirecat/cli-core/cli"
-import { levelFor } from "@wirecat/cli-core/sends"
+} from "@wirecat/cli-core"
 import * as v from "valibot"
 import * as manifest from "./generated/manifest.js"
 import { IDENTITY, SERVICE } from "./identity.js"

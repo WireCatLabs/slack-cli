@@ -1,5 +1,5 @@
 import { CliError } from "@wirecat/cli-base"
-import { defineSetup, refuseOffline, type SetupCheck } from "@wirecat/cli-core/cli"
+import { defineSetup, refuseOffline, type SetupCheck } from "@wirecat/cli-core"
 import { configuration } from "../config.js"
 import { slackFor } from "../context.js"
 import { IDENTITY, SERVICE } from "../identity.js"

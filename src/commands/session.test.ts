@@ -1,5 +1,5 @@
 import { brokenKeyring, memoryKeyring } from "@wirecat/cli-base"
-import { ProfileTokenStore, rememberAccount } from "@wirecat/cli-core/cli"
+import { ProfileTokenStore, rememberAccount } from "@wirecat/cli-core"
 import { expect, it } from "vitest"
 import { IDENTITY } from "../identity.js"
 import { AUTH_TEST, FAKE_TOKEN, fakeSlack } from "../testing/fake-slack.js"

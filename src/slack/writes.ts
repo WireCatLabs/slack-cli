@@ -1,9 +1,14 @@
 import { randomUUID } from "node:crypto"
 import { readFile } from "node:fs/promises"
 import { CliError, isCliError } from "@wirecat/cli-base"
-import type { GroupCard, Message, MessagePermalink } from "@wirecat/cli-core"
-import { parseMarkdownSpans } from "@wirecat/cli-core"
-import type { SendOptions, Sent } from "@wirecat/cli-core/cli"
+import {
+  type GroupCard,
+  type Message,
+  type MessagePermalink,
+  parseMarkdownSpans,
+  type SendOptions,
+  type Sent,
+} from "@wirecat/cli-core"
 import * as v from "valibot"
 import { SERVICE } from "../identity.js"
 import type { SlackArgs, SlackClient } from "./client.js"

@@ -1,4 +1,4 @@
-import { tokenSessionCommand } from "@wirecat/cli-core/cli"
+import { tokenSessionCommand } from "@wirecat/cli-core"
 import { configuration } from "../config.js"
 import { slackFor } from "../context.js"
 import { IDENTITY, SERVICE } from "../identity.js"

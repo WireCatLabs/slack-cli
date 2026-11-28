@@ -50,16 +50,8 @@
               "options": {
                 "patterns": [
                   {
-                    "group": [
-                      "../commands/*",
-                      "../setup/*",
-                      "../program.js",
-                      "../messenger.js",
-                      "../context.js",
-                      "@wirecat/cli-core/store",
-                      "@wirecat/cli-core/store/*"
-                    ],
-                    "message": "src/slack/ maps Slack onto cli-core's messenger port; the commands, setup, program and composition root are above it, and the store is cli-core's"
+                    "group": ["../commands/*", "../setup/*", "../program.js", "../messenger.js", "../context.js"],
+                    "message": "src/slack/ maps Slack onto cli-core's messenger port; the commands, setup, program and composition root are above it"
                   },
                   {
                     "group": ["@modelcontextprotocol/**"],

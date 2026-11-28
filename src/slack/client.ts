@@ -8,7 +8,7 @@ import {
   retrying,
   statusToCode,
 } from "@wirecat/cli-base/http"
-import { type EventSink, providerRequest } from "@wirecat/cli-core/cli"
+import { type EventSink, providerRequest } from "@wirecat/cli-core"
 import * as v from "valibot"
 import { DESKTOP, SERVICE } from "../identity.js"
 

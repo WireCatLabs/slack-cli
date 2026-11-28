@@ -1,7 +1,16 @@
 import { CliError, isCliError } from "@wirecat/cli-base"
 import { type FetchLike, hostFetch } from "@wirecat/cli-base/http"
-import type { Chat, ChatCard, Message, Page, PersonCard, WindowedMessage } from "@wirecat/cli-core"
-import type { After, MessengerAdapter, RemoteFile } from "@wirecat/cli-core/cli"
+import type {
+  After,
+  Chat,
+  ChatCard,
+  Message,
+  MessengerAdapter,
+  Page,
+  PersonCard,
+  RemoteFile,
+  WindowedMessage,
+} from "@wirecat/cli-core"
 import { DESKTOP, SERVICE } from "../identity.js"
 import type { SlackArgs, SlackClient } from "./client.js"
 import {

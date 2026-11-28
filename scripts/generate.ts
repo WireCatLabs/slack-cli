@@ -11,7 +11,7 @@ import {
   valibotGenerator,
   writeArtifacts,
 } from "@wirecat/cli-base/codegen"
-import { serviceApiOperations } from "@wirecat/cli-core/cli"
+import { serviceApiOperations } from "@wirecat/cli-core"
 import { specModel } from "./spec-model.ts"
 
 const DOCS = "https://docs.slack.dev/reference/methods/"

@@ -4,6 +4,7 @@ import { annotate, overrideSharedContract } from "@wirecat/cli-base/commands"
 import {
   accountCommand,
   appMcpCommand,
+  appUpdate,
   attachmentsCommand,
   chatsCommand,
   commandsCommand,
@@ -40,8 +41,7 @@ import {
   tagsCommand,
   tasksCommand,
   upgradeCommand,
-} from "@wirecat/cli-core/cli"
-import { appUpdate } from "@wirecat/cli-core/update"
+} from "@wirecat/cli-core"
 import type { Command } from "commander"
 import { apiCommand } from "./commands/api.js"
 import { sessionCommand } from "./commands/session.js"
