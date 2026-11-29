@@ -18,43 +18,36 @@
   {
     "group": "slk",
     "rule": "same-entity-schema",
-    "target": "entity task",
-    "reason": "cli-core 2.0.0 names an agent author \"agent\" where 1.x said \"bot\" (cli-core #3374). slk is on 2.0 first, the others on npm are still on 1.x until their 2.0 bump the same day.",
-    "review_after": "2026-11-30"
+    "target": "entity message",
+    "reason": "cli-core 3.4.1 (cli-core#3485) marks a server find not stored and adds messages sync --query. slk is on 3.4.1 first; tg and max follow the same day, wa when it moves to 3.4.1.",
+    "review_after": "2026-12-06"
   },
   {
     "group": "slk",
     "rule": "same-entity-schema",
-    "target": "entity task_card",
-    "reason": "cli-core 2.0.0 names an agent author \"agent\" where 1.x said \"bot\" (cli-core #3374). slk is on 2.0 first, the others on npm are still on 1.x until their 2.0 bump the same day.",
-    "review_after": "2026-11-30"
+    "target": "entity message_context",
+    "reason": "cli-core 3.4.1 (cli-core#3485) marks a server find not stored and adds messages sync --query. slk is on 3.4.1 first; tg and max follow the same day, wa when it moves to 3.4.1.",
+    "review_after": "2026-12-06"
   },
   {
     "group": "slk",
     "rule": "same-entity-schema",
-    "target": "entity task_created",
-    "reason": "cli-core 2.0.0 names an agent author \"agent\" where 1.x said \"bot\" (cli-core #3374). slk is on 2.0 first, the others on npm are still on 1.x until their 2.0 bump the same day.",
-    "review_after": "2026-11-30"
+    "target": "entity message_sync",
+    "reason": "cli-core 3.4.1 (cli-core#3485) marks a server find not stored and adds messages sync --query. slk is on 3.4.1 first; tg and max follow the same day, wa when it moves to 3.4.1.",
+    "review_after": "2026-12-06"
   },
   {
     "group": "slk",
     "rule": "same-entity-schema",
-    "target": "entity task_links",
-    "reason": "cli-core 2.0.0 names an agent author \"agent\" where 1.x said \"bot\" (cli-core #3374). slk is on 2.0 first, the others on npm are still on 1.x until their 2.0 bump the same day.",
-    "review_after": "2026-11-30"
+    "target": "entity message_write",
+    "reason": "cli-core 3.4.1 (cli-core#3485) marks a server find not stored and adds messages sync --query. slk is on 3.4.1 first; tg and max follow the same day, wa when it moves to 3.4.1.",
+    "review_after": "2026-12-06"
   },
   {
     "group": "slk",
     "rule": "same-entity-schema",
-    "target": "entity task_merge",
-    "reason": "cli-core 2.0.0 names an agent author \"agent\" where 1.x said \"bot\" (cli-core #3374). slk is on 2.0 first, the others on npm are still on 1.x until their 2.0 bump the same day.",
-    "review_after": "2026-11-30"
-  },
-  {
-    "group": "slk",
-    "rule": "same-entity-schema",
-    "target": "entity task_unmerge",
-    "reason": "cli-core 2.0.0 names an agent author \"agent\" where 1.x said \"bot\" (cli-core #3374). slk is on 2.0 first, the others on npm are still on 1.x until their 2.0 bump the same day.",
-    "review_after": "2026-11-30"
+    "target": "entity store_export",
+    "reason": "cli-core 3.4.1 (cli-core#3485) marks a server find not stored and adds messages sync --query. slk is on 3.4.1 first; tg and max follow the same day, wa when it moves to 3.4.1.",
+    "review_after": "2026-12-06"
   }
 ]

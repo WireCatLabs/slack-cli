@@ -46,7 +46,9 @@ message's id, which `messages list "#general"` and `inbox` show for each message
 slk personal search messages "invoice"
 ```
 
-The search runs on Slack's own search and on the copy on your computer at once.
+The search runs on Slack's own search and on the copy on your computer at once. It never writes to that copy: a hit
+the copy lacks comes first, tagged `· server` on its line (`found_in: "server"` in `--json`).
+`slk personal messages sync --query "invoice"` saves what Slack's search finds.
 `slk personal messages sync "#general"` saves a channel's history into that copy, with the new replies of threads up
 to 14 days old.
 
