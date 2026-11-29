@@ -340,7 +340,7 @@ export const messageOf = (chatId: string, wire: WireMessage, self: Self, names: 
   const sender = wire.user ?? wire.bot_id ?? null
   const team = wire.user_team ?? wire.team
   const reply = wire.thread_ts !== undefined && wire.thread_ts !== wire.ts
-  const bot = wire.bot_id !== undefined && wire.user === undefined
+  const bot = (wire.bot_id !== undefined && wire.user === undefined) || wire.subtype === "bot_message"
   const mentions = mentionsOf(raw)
   const metadata = {
     ...(wire.subtype ? { slack_subtype: wire.subtype } : {}),
@@ -348,7 +348,7 @@ export const messageOf = (chatId: string, wire: WireMessage, self: Self, names: 
     ...(wire.reply_users_count ? { reply_users_count: wire.reply_users_count } : {}),
     ...(wire.latest_reply ? { latest_reply: wire.latest_reply } : {}),
     ...(wire.bot_id ? { slack_bot_id: wire.bot_id } : {}),
-    ...(bot || wire.subtype === "bot_message" ? { slack_bot: true } : {}),
+    ...(bot ? { slack_bot: true } : {}),
     ...(team && self.team && team !== self.team ? { slack_team: team } : {}),
     ...(wire.reactions?.length
       ? { slack_reactions: wire.reactions.map((one) => ({ name: one.name, users: one.users })) }
@@ -358,6 +358,7 @@ export const messageOf = (chatId: string, wire: WireMessage, self: Self, names: 
     id: wire.ts,
     chatId,
     senderId: sender,
+    ...(bot ? { senderIsBot: true } : {}),
     senderName:
       (wire.user ? names.get(wire.user) : undefined) ??
       (wire.user_profile?.display_name || wire.user_profile?.real_name || undefined) ??
