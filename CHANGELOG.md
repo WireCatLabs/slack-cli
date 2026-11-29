@@ -2,6 +2,39 @@
 
 Notable changes to `@wirecat/slack-cli`. One section per version, newest first.
 
+## 0.7.0 — 30.11.2026
+
+### Added
+
+- **`slk <profile> messages sync --query <query>`** saves what Slack's search finds for a query, the way the search
+  saved it before.
+
+### Fixed
+
+- **A contacts or people search of one or two letters finds names** (cli-core 3.3.0, was 3.2.0). Before, such a
+  query was refused. Now it matches the start of any word of a name, a username or an alias, in any case: `an` finds
+  `Anna` and `Ivan Andreev`, not `Svetlana`. Three letters or more still match anywhere.
+- **A bot's message is never a question waiting for your answer.** `review --unanswered`, the task rules and chat
+  stats now skip messages from bots, also when they read them from the store. Tasks opened for a bot's message before
+  stay open; close them by hand.
+- **slk's MCP server and help name only slk.** The instructions an agent gets start a text search with
+  `search messages` and no longer send it to `search all`, to wcat's mail search or to `wcat facts add`.
+- **`search all` reads less of a large store**, so a warm search is a little faster. Results are the same. Details in
+  [cli-core's changelog](https://github.com/WireCatLabs/cli-core/blob/main/CHANGELOG.md).
+- **A search no longer writes to the local copy** (cli-core 3.4.1). `search messages` and `search all` saved what
+  Slack's search found. Now a hit the copy lacks comes first, tagged `· server` on its line (`found_in: "server"` in
+  `--json`), and is not kept. The answer names the command that saves it.
+
+### Security
+
+- **Search by meaning no longer lets ONNX Runtime report to Microsoft** (cli-core 3.4.0, was 3.3.0). Microsoft's ONNX
+  Runtime runs the meaning models once `slk models download` placed it. Its usage telemetry is on by default: on Linux
+  and macOS it kept a device id and an event queue in `~/.cache/Microsoft/DeveloperTools/.onnxruntime/` (macOS:
+  `~/Library/Application Support/Microsoft/DeveloperTools/.onnxruntime/`) and sent usage events to Microsoft. slk now
+  turns it off before the runtime loads. A folder written before this release stays until you delete it. Measured
+  before and after in
+  [cli-testing](https://github.com/WireCatLabs/cli-testing/blob/main/performance/search/onnx-telemetry/README.md).
+
 ## 0.6.0 — 29.11.2026
 
 ### Added
