@@ -48,7 +48,8 @@ for the owner**; ask which, unless the task says. The examples use `personal`.
   `slk personal messages context '#general' <ts> --before-n 3 --after-n 3 --json`. Cite the `msg:` locator from
   `ref` in an answer; `messages show <ref>` opens it again.
 - **Search:** `slk personal search messages "deposit paid?" --json` asks Slack's own search and the local copy at
-  once, with no sync first; `found_in` says where a hit came from. `--backend server` asks Slack only, `--backend
+  once, with no sync first; `found_in` says where a hit came from. A `server` hit is not saved; `slk personal
+  messages sync --query "<words>"` saves it. `--backend server` asks Slack only, `--backend
   archive` the local copy only. `chat:general` narrows it to one chat once `chats list` has named it. `search all`
   asks Slack for messages the same way; notes and `--discover` read only the local copy.
   `slk personal messages sync '#general'` saves a chat, `--all` every
