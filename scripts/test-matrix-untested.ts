@@ -375,4 +375,10 @@ export const UNTESTED: { command: string; option?: string; reason: string }[] = 
       "cli-core's shared inbox, mounted unchanged; tested in cli-core src/cli/messenger/inbox.test.ts. slk's own part, " +
       "unreadChats, is tested in src/slack/inbox.test.ts",
   })),
+  {
+    command: "messages sync",
+    option: "--query",
+    reason:
+      "cli-core 3.4.1 src/cli/messenger/messenger.test.ts drives the shared sync --query; slk adds only the server search, which src/messenger.test.ts covers («finds what Slack's search finds…»)",
+  },
 ]

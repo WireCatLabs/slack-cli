@@ -7,7 +7,7 @@ ran it · ⛔ not tested offline, with the reason and where it is checked instea
 Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 [TESTING.md](TESTING.md) for how, and for the states and failures that cut across commands.
 
-**385 ✅ · 936 ⛔ · 0 ❌** — 404 commands, 917 options.
+**385 ✅ · 937 ⛔ · 0 ❌** — 404 commands, 918 options.
 
 | Command | Option | | Note |
 |---|---|---|---|
@@ -222,6 +222,7 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `messages sync` | `--with-muted` | ⛔ | cli-core's shared messenger command or option, mounted unchanged and tested in cli-core; slack adds nothing to it beyond the adapter reads src/messenger.test.ts drives |
 | `messages sync` | `--background` | ⛔ | cli-core's shared messenger command or option, mounted unchanged and tested in cli-core; slack adds nothing to it beyond the adapter reads src/messenger.test.ts drives |
 | `messages sync` | `--dry-run` | ⛔ | cli-core's shared messenger command or option, mounted unchanged and tested in cli-core; slack adds nothing to it beyond the adapter reads src/messenger.test.ts drives |
+| `messages sync` | `--query` | ⛔ | cli-core 3.4.1 src/cli/messenger/messenger.test.ts drives the shared sync --query; slk adds only the server search, which src/messenger.test.ts covers («finds what Slack's search finds…») |
 | `reactions add` |  | ✅ |  |
 | `reactions remove` |  | ✅ |  |
 | `models keys set` |  | ⛔ | cli-core's shared group over the local store, mounted unchanged; tested in cli-core src/cli/messenger/models-command.test.ts |
