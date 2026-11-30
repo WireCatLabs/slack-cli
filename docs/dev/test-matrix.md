@@ -7,7 +7,7 @@ ran it · ⛔ not tested offline, with the reason and where it is checked instea
 Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 [TESTING.md](TESTING.md) for how, and for the states and failures that cut across commands.
 
-**385 ✅ · 937 ⛔ · 0 ❌** — 404 commands, 918 options.
+**385 ✅ · 938 ⛔ · 0 ❌** — 404 commands, 919 options.
 
 | Command | Option | | Note |
 |---|---|---|---|
@@ -644,6 +644,7 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `search all` | `--limit` | ⛔ | cli-core's shared messenger command or option, mounted unchanged and tested in cli-core; slack adds nothing to it beyond the adapter reads src/messenger.test.ts drives |
 | `search all` | `--page` | ⛔ | cli-core's shared messenger command or option, mounted unchanged and tested in cli-core; slack adds nothing to it beyond the adapter reads src/messenger.test.ts drives |
 | `search all` | `--exact` | ⛔ | cli-core's shared messenger command or option, mounted unchanged and tested in cli-core; slack adds nothing to it beyond the adapter reads src/messenger.test.ts drives |
+| `search all` | `--quick` | ⛔ | cli-core's search all; its search-all-quick tests drive it, and the flag only narrows the shared search |
 | `search all` | `--timezone` | ⛔ | cli-core's shared messenger command or option, mounted unchanged and tested in cli-core; slack adds nothing to it beyond the adapter reads src/messenger.test.ts drives |
 | `search all` | `--backend` | ⛔ | cli-core's shared messenger command or option, mounted unchanged and tested in cli-core; slack adds nothing to it beyond the adapter reads src/messenger.test.ts drives |
 | `search all` | `--server-time` | ⛔ | cli-core's shared messenger command or option, mounted unchanged and tested in cli-core; slack adds nothing to it beyond the adapter reads src/messenger.test.ts drives |
