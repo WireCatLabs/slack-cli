@@ -255,6 +255,11 @@ const SHARED_ROWS: string[][] = [
 ]
 
 export const UNTESTED: { command: string; option?: string; reason: string }[] = [
+  {
+    command: "search all",
+    option: "--quick",
+    reason: "cli-core's search all; its search-all-quick tests drive it, and the flag only narrows the shared search",
+  },
   ...generatedOptions.map((option) => ({ command: "api *", option, reason: GENERATED })),
   {
     command: "",
