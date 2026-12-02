@@ -1,9 +1,10 @@
 ---
 name: slack-cli
 description: >-
-  Read, search and write in the owner's Slack workspace through slk: channels, DMs, group DMs, threads, people, files
-  and unread messages, and any Slack Web API method as the owner. Use when a question could be answered from Slack,
-  to find a channel, person or thread, read or summarise a conversation, send when the owner asks, or sign in.
+  The owner's Slack workspace through slk: sync channels, DMs and threads, send or react when the owner asks, unread
+  messages, Slack's server search for what is not synced, any Web API method, sign in. To find or read what was said
+  (even when the question names Slack), start with `wcat search all`; slk's own search and reads are the fallback
+  when wcat is not installed.
 metadata:
   openclaw:
     requires:
@@ -30,7 +31,7 @@ pick a profile yourself: run the command without one and ask the owner which of 
 
 ## Typical flow
 
-1. Find: `wcat search all '<a few words>'`; for messages not synced yet, `slk <profile> search messages '<words>'
+1. Find: `wcat search all '<a few words>' --compact`; for messages not synced yet, `slk <profile> search messages '<words>'
    --json` asks Slack and the local copy at once.
 2. Name a chat: `slk <profile> chats list --json` gives ids (`C…`, `D…`, `G…`); `#name` or a person's name works too.
 3. Read: `slk <profile> messages list '#general' --json` (newest last), a thread with `topic:<root ts>`, one
