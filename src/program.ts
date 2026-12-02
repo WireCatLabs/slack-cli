@@ -15,6 +15,7 @@ import {
   createProgram as createSharedProgram,
   doctorCommand,
   environmentOf,
+  type FirstScreen,
   floodCommand,
   inboxCommand,
   mentionsCommand,
@@ -129,8 +130,21 @@ const slackMessages = () => {
   return messages
 }
 
+const FIRST_SCREEN: FirstScreen = {
+  can: [
+    { command: "search messages '<words>'", does: "Slack's own search and the local copy at once" },
+    { command: "inbox", does: "unread messages: DMs, followed channels, mentions" },
+    { command: "messages list '#general'", does: "a channel's recent messages, or a thread with topic:" },
+    { command: "messages context <chat> <ts>", does: "one message with the ones around it" },
+    { command: "messages sync --all", does: "keep recent messages offline, searchable with wcat" },
+    { command: "messages send <chat> '<text>'", does: "send as you; --reply-to answers in a thread" },
+    { command: "api conversations history", does: "any Slack Web API method, as you" },
+  ],
+}
+
 export const definition = (): ProgramDefinition => ({
   app: IDENTITY,
+  firstScreen: FIRST_SCREEN,
   // The daily "a newer version exists" line after a command that succeeded; <PREFIX>_NO_UPDATE_CHECK turns it off.
   update,
   // The whole object: cli-core refuses a command by its key only when it gets the permission table too.
