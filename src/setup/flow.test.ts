@@ -8,7 +8,7 @@ import { APP_LINK, APP_MANIFEST, APPS_LINK } from "../slack/app-manifest.js"
 import { FAKE_TOKEN } from "../testing/fake-slack.js"
 import { runCli } from "../testing/harness.js"
 import { slackSetup } from "./flow.js"
-import { TOKEN_GUIDE } from "./guide.js"
+import { SETUP_DOCS, TOKEN_GUIDE } from "./guide.js"
 
 const apply = async (answers: Record<string, unknown>) => {
   const keyring = memoryKeyring()
@@ -36,8 +36,11 @@ describe("the setup flow", () => {
     expect(readFileSync(new URL("../../README.md", import.meta.url), "utf8")).toContain(`(${APP_LINK})`)
   })
 
-  it("**gives session start the same steps and links as the flow**, in plain text for a terminal", () => {
-    for (const link of [APP_LINK, APPS_LINK, "https://slack.com/signin"]) expect(TOKEN_GUIDE).toContain(link)
+  it("**gives session start the same steps as the flow**, the app link through the README, in plain text", () => {
+    for (const link of [SETUP_DOCS, APPS_LINK, "https://slack.com/signin"]) expect(TOKEN_GUIDE).toContain(link)
+    expect(readFileSync(new URL("../../README.md", import.meta.url), "utf8")).toContain(
+      `## Sign in with your own Slack app\n`,
+    )
     for (const where of ["OAuth & Permissions", "Install to Workspace", "User OAuth Token", "administrator"])
       expect(TOKEN_GUIDE).toContain(where)
     expect(plainSetupText(TOKEN_GUIDE)).not.toMatch(/\*\*|`|\]\(|^#/m)
