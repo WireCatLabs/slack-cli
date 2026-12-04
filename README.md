@@ -67,7 +67,8 @@ before it asks for the token.
    (`auth.test`) and keeps it in the system keyring.
 
 Lost the app's page? Open [api.slack.com/apps](https://api.slack.com/apps), the list of your apps, and click
-**WireCat slk**. Its **OAuth & Permissions** page has an address like `https://api.slack.com/apps/A0123456789/oauth`.
+**WireCat slk**. If Slack shows **Installed apps** instead, click **Build** at the top. The app's
+**OAuth & Permissions** page has an address like `https://api.slack.com/apps/A0123456789/oauth`.
 
 Other ways to sign in, and why slk does not take them:
 

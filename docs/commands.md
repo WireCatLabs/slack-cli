@@ -1510,16 +1510,12 @@ allowed: no yes needed; ask: --yes needed, an agent may pass it; denied: refused
 **Changes something on this computer only.**
 
 ```sh
-slk models chats set <mode> [options]
+slk models chats set <mode>
 ```
 
 | Argument | | What it is |
 |---|---|---|
 | `mode` | required | allowed, ask or denied. |
-
-| Option | What it does |
-|---|---|
-| `--from-app` | you did this in WireCat Desktop. |
 
 **Returns:** chat sending — mode, meaning, since, since_local, changed; every field: slk commands info models chats set
 
@@ -3936,7 +3932,7 @@ slk search all <query> [options]
 | `--backend <archive\|server\|both>` | where to search: the local archive, the messenger's server (default: both; message discovery uses archive only), or both. |
 | `--server-time <duration>` | stop waiting for the server after this long (default: 5s). |
 
-**Returns:** hit — kind, ref, provider, account, title, timestamp, excerpt, url, and 22 more; every field: slk commands info search all
+**Returns:** hit — kind, ref, provider, account, title, timestamp, excerpt, url, and 23 more; every field: slk commands info search all
 
 **Example:** `slk personal search all draft`
 
