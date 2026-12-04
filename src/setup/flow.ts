@@ -5,7 +5,7 @@ import { slackFor } from "../context.js"
 import { IDENTITY, SERVICE } from "../identity.js"
 import { APP_LINK, APPS_LINK } from "../slack/app-manifest.js"
 import { refuseOtherTokens, whoAmI } from "../slack/tokens.js"
-import { en } from "./texts.js"
+import { en, es, ru } from "./texts.js"
 
 /** The same proof `session start` runs: the token is a user token, and `auth.test` says whose it is. */
 const check: SetupCheck = async ({ command, secrets }) => {
@@ -39,6 +39,7 @@ export const slackSetup = defineSetup({
         { type: "text", text: "install.steps" },
         { type: "link", href: APPS_LINK, text: "install.link" },
         { type: "note", role: "tip", text: "install.admin" },
+        { type: "note", role: "warning", text: "install.rotation" },
       ],
       next: "token",
     },
@@ -48,6 +49,8 @@ export const slackSetup = defineSetup({
         { type: "text", text: "token.where" },
         { type: "note", role: "warning", text: "token.bot" },
         { type: "input", id: "token", secret: "token", input: "password", label: "token.label", hint: "token.hint" },
+        { type: "heading", level: 3, text: "other.title" },
+        { type: "text", text: "other.body" },
       ],
       next: "check",
     },
@@ -79,5 +82,5 @@ export const slackSetup = defineSetup({
       ],
     },
   },
-  texts: { en },
+  texts: { en, ru, es },
 })

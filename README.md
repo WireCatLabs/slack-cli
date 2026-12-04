@@ -56,16 +56,28 @@ before it asks for the token.
    form: **Create New App** → **From a manifest** at [api.slack.com/apps](https://api.slack.com/apps), choose the
    workspace, and replace the text there with the file (**Copy raw file** on its GitHub page copies it).
 3. Slack opens the app's **Basic Information** page. Its Client ID, Client Secret, Signing Secret and Verification
-   Token are not needed. In the menu on the left, click **OAuth & Permissions**, then **Install to Workspace**, then
-   **Allow**. If Slack offers to send a request in place of installing, only an administrator may install apps there:
-   send the request, and once they approve it, click **Install to Workspace** again.
+   Token are not needed. In the app's menu on the left, under **Features**, click **OAuth & Permissions**, then
+   **Install to Workspace**, then **Allow**. If the button reads **Request to install**, the workspace needs an admin
+   to approve new apps: send the request, wait, and once they approve it, click **Install to Workspace** again.
 4. Back on **OAuth & Permissions**, under **OAuth Tokens**, copy the **User OAuth Token**. It starts with `xoxp-`.
-   Copy only the token that starts with `xoxp-`: slk refuses a bot token (`xoxb-`), which sees only the channels it
-   is added to.
+   It reads and writes as you, direct messages included. If the page shows only an access token and a refresh token,
+   and the token starts with `xoxe.`, the app has token rotation on. Slack does not let you turn it off, so make a
+   new app from the link in step 2.
 5. Run `slk personal session start` and paste the token at the hidden prompt. slk checks it with Slack
    (`auth.test`) and keeps it in the system keyring.
 
-Lost the app's page? Open [api.slack.com/apps](https://api.slack.com/apps) and click **WireCat slk**.
+Lost the app's page? Open [api.slack.com/apps](https://api.slack.com/apps), the list of your apps, and click
+**WireCat slk**. Its **OAuth & Permissions** page has an address like `https://api.slack.com/apps/A0123456789/oauth`.
+
+Other ways to sign in, and why slk does not take them:
+
+- **Bot token (`xoxb-`).** A bot sees only the channels it was added to and never your direct messages, so it does
+  not fit a personal inbox.
+- **Browser session token (`xoxc-` with the `d` cookie of a signed-in Slack tab).** It needs no app and no admin
+  approval, but it is not an official Slack way to sign in. It can stop working whenever Slack changes its web app,
+  it signs out with the browser session, and many companies' Slack rules forbid it.
+- **Admin approval.** If the workspace needs approval for new apps, the install shows **Request to install**. Wait
+  for an admin: nothing else works around it.
 
 `slk doctor --online` asks Slack whose each saved token is. To sign out on this computer, run
 `slk personal session end`. To revoke the token, remove the app from the workspace.

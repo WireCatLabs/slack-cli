@@ -9,6 +9,7 @@ import { FAKE_TOKEN } from "../testing/fake-slack.js"
 import { runCli } from "../testing/harness.js"
 import { slackSetup } from "./flow.js"
 import { SETUP_DOCS, TOKEN_GUIDE } from "./guide.js"
+import { en, es, ru } from "./texts.js"
 
 const apply = async (answers: Record<string, unknown>) => {
   const keyring = memoryKeyring()
@@ -41,10 +42,25 @@ describe("the setup flow", () => {
     expect(readFileSync(new URL("../../README.md", import.meta.url), "utf8")).toContain(
       `## Sign in with your own Slack app\n`,
     )
-    for (const where of ["OAuth & Permissions", "Install to Workspace", "User OAuth Token", "administrator"])
+    for (const where of [
+      "OAuth & Permissions",
+      "Features",
+      "Install to Workspace",
+      "User OAuth Token",
+      "Request to install",
+    ])
       expect(TOKEN_GUIDE).toContain(where)
+    for (const other of ["xoxb-", "xoxc-", "xoxe.", "never your direct messages"]) expect(TOKEN_GUIDE).toContain(other)
     expect(plainSetupText(TOKEN_GUIDE)).not.toMatch(/\*\*|`|\]\(|^#/m)
     expect(JSON.stringify(slackSetup.document)).not.toMatch(/\bslack <profile>/)
+  })
+
+  it("**has every text in Russian and Spanish too**, with the same Slack labels", () => {
+    for (const texts of [ru, es]) {
+      expect(Object.keys(texts).sort()).toEqual(Object.keys(en).sort())
+      for (const key of Object.keys(en) as (keyof typeof en)[])
+        for (const label of en[key].match(/\*\*[A-Z][\w &]+\*\*|`[^`]+`/g) ?? []) expect(texts[key]).toContain(label)
+    }
   })
 
   it("**keeps a user token that auth.test accepts**, and never prints it", async () => {
