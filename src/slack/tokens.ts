@@ -3,8 +3,8 @@ import type { SlackClient } from "./client.js"
 import { accountOf, authTestAnswer } from "./map.js"
 
 const BOT_REFUSAL =
-  "this is a bot token (xoxb-); slk reads as you, so it takes the app's User OAuth Token (xoxp-…) " +
-  "from OAuth & Permissions"
+  "this is a bot token (xoxb-); a bot sees only the channels it was added to and never your direct messages, so slk " +
+  "takes the app's User OAuth Token (xoxp-…) from OAuth & Permissions"
 
 // A rotating token expires every 12 hours and renewing it needs the app's client secret, which slack never holds;
 // rotation cannot be turned off once on (https://docs.slack.dev/authentication/using-token-rotation/).

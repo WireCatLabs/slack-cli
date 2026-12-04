@@ -10,6 +10,7 @@ export const SETUP_DOCS = "https://github.com/WireCatLabs/slack-cli#sign-in-with
 export const TOKEN_GUIDE = [
   `## How to get the token\n\n${en["app.intro"]}`,
   `## ${en["app.title"]}\n\n${en["app.steps"]}\n\nThe link is in step 2 of [Sign in with your own Slack app](${SETUP_DOCS}).\n\n${en["app.by-hand"]}`,
-  `## ${en["install.title"]}\n\n${en["install.steps"]}\n\n${en["install.admin"]}`,
-  `## ${en["token.title"]}\n\n${en["token.where"]} ${en["token.bot"]}`,
+  `## ${en["install.title"]}\n\n${en["install.steps"]}\n\n${en["install.admin"]}\n\n${en["install.rotation"]}`,
+  `## ${en["token.title"]}\n\n${en["token.where"]}`,
+  `## ${en["other.title"]}\n\n${en["other.body"]}`,
 ].join("\n\n")
