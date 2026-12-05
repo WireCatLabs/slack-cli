@@ -12,4 +12,3 @@
   in", says why `slk` refuses a bot token and a browser session token (`xoxc-`), and what **Request to install**
   means. A page titled **Installed apps** is the workspace's list, not yours: click **Build** at the top.
   `session start` prints the same steps.
-- **On cli-core 3.12.12.** The shared commands and the note's fields match tg, max, wa and drive again.
