@@ -1,6 +1,6 @@
 {
   "name": "@wirecat/slack-cli",
-  "version": "0.8.1",
+  "version": "0.8.2",
   "description": "Your Slack workspace from the command line, for you and your AI agents",
   "license": "Apache-2.0",
   "author": "Viacheslav Ptsarev",

@@ -2,6 +2,31 @@
 
 Notable changes to `@wirecat/slack-cli`. One section per version, newest first.
 
+## 0.8.2 — 05.12.2026
+
+### Added
+
+- **`slk setup` in WireCat Desktop speaks Russian and Spanish.** Every step of the sign-in flow has its Russian and
+  Spanish text.
+
+### Fixed
+
+- **The setup steps say where the token is.** After installing, click your app's name in the list at
+  api.slack.com/apps, then **OAuth & Permissions** under **Features** in its left menu, and copy the **User OAuth
+  Token** (`xoxp-`), which reads and writes as you, direct messages included. A page with only an access token and a
+  refresh token means token rotation is on: make a new app from the setup link. A new section, "Other ways to sign
+  in", says why `slk` refuses a bot token and a browser session token (`xoxc-`), and what **Request to install**
+  means. A page titled **Installed apps** is the workspace's list, not yours: click **Build** at the top.
+  `session start` prints the same steps.
+- **`conversations rebuild` stops before its time limit and says what is left, instead of failing at it.** A first
+  rebuild of a large store could run for minutes and then exit 9 (`command.timed-out`) after its work was saved, and
+  neither `--timeout`, Ctrl-C nor SIGTERM acted until it ended. It now stops between chats and batches, answers with
+  `left`, and the next run goes on.
+- **On cli-core 3.14.2 and cli-base 3.2.9.** The shared commands and the note's fields match tg, max, wa and drive
+  again. `mcp add` and `mcp config` name the stable Node link and the package's pnpm link, so an entry survives a Node
+  or package upgrade: run `slk <profile> mcp add <client>` once to rewrite it. A write through the `api` group refuses
+  `SLACK_TOKEN` when the computer has several profiles, since the variable signs in whichever profile runs.
+
 ## 0.8.1 — 03.12.2026
 
 ### Fixed
