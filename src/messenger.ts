@@ -17,6 +17,7 @@ import type { SlackClient } from "./slack/client.js"
 import { selfOf } from "./slack/map.js"
 import { whoAmI } from "./slack/tokens.js"
 
+export { importSlackExport } from "./slack/import.js"
 export { PROVIDER }
 
 /** What every other WireCat CLI's search reads to know a `slack` account holds messages. */

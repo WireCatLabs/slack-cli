@@ -45,6 +45,7 @@ import {
 } from "@wirecat/cli-core"
 import type { Command } from "commander"
 import { apiCommand } from "./commands/api.js"
+import { importCommand } from "./commands/import.js"
 import { sessionCommand } from "./commands/session.js"
 import { configuration } from "./config.js"
 import { IDENTITY, PACKAGE, SERVICE, SKILL } from "./identity.js"
@@ -162,6 +163,7 @@ export const definition = (): ProgramDefinition => ({
     inboxCommand(SLACK),
     reviewCommand(SLACK),
     storeCommand(SLACK),
+    importCommand(),
     conversationsCommand(SLACK),
     attachmentsCommand(SLACK),
     tagsCommand(SLACK),

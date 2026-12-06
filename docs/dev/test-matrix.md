@@ -7,7 +7,7 @@ ran it · ⛔ not tested offline, with the reason and where it is checked instea
 Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 [TESTING.md](TESTING.md) for how, and for the states and failures that cut across commands.
 
-**385 ✅ · 938 ⛔ · 0 ❌** — 404 commands, 919 options.
+**387 ✅ · 938 ⛔ · 0 ❌** — 405 commands, 920 options.
 
 | Command | Option | | Note |
 |---|---|---|---|
@@ -305,6 +305,8 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `store tables list` |  | ⛔ | cli-core's shared group over the local store, mounted unchanged; tested in cli-core src/cli/messenger/store-maintenance.test.ts, gaps.test.ts and store-mode.test.ts |
 | `store recover` |  | ⛔ | cli-core's shared group over the local store, mounted unchanged; tested in cli-core src/cli/messenger/store-maintenance.test.ts, gaps.test.ts and store-mode.test.ts |
 | `store recover run` |  | ⛔ | cli-core's shared group over the local store, mounted unchanged; tested in cli-core src/cli/messenger/store-maintenance.test.ts, gaps.test.ts and store-mode.test.ts |
+| `import` |  | ✅ |  |
+| `import` | `--dry-run` | ✅ |  |
 | `conversations list` |  | ⛔ | cli-core's shared group over the local store, mounted unchanged; tested in cli-core src/cli/messenger/analysis.test.ts and src/services/conversations.test.ts |
 | `conversations list` | `--limit` | ⛔ | cli-core's shared group over the local store, mounted unchanged; tested in cli-core src/cli/messenger/analysis.test.ts and src/services/conversations.test.ts |
 | `conversations show` |  | ⛔ | cli-core's shared group over the local store, mounted unchanged; tested in cli-core src/cli/messenger/analysis.test.ts and src/services/conversations.test.ts |

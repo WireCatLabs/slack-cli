@@ -181,6 +181,8 @@ export type WireMessage = v.InferOutput<typeof message>
 
 export const wireMessage = message
 
+export const wireUser = user
+
 export const historyAnswer = v.looseObject({
   ok: v.literal(true),
   messages: v.array(message),
