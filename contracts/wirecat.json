@@ -1374,6 +1374,18 @@
     },
     {
       "path": [
+        "import"
+      ],
+      "summary": "load a Slack workspace export into this profile's local store",
+      "effects": {
+        "remote": "none",
+        "local": "write"
+      },
+      "permission": "import",
+      "entity": "slack_import"
+    },
+    {
+      "path": [
         "conversations",
         "list"
       ],

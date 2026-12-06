@@ -52,6 +52,28 @@ the copy lacks comes first, tagged `· server` on its line (`found_in: "server"`
 `slk personal messages sync "#general"` saves a channel's history into that copy, with the new replies of threads up
 to 14 days old.
 
+## Load a workspace export
+
+```sh
+slk personal import ~/Downloads/"Acme Slack export Jan 1 2025 - Dec 1 2026.zip" --dry-run
+slk personal import ~/Downloads/"Acme Slack export Jan 1 2025 - Dec 1 2026.zip" --yes
+```
+
+A workspace admin makes the export in Slack under **Workspace settings → Import/Export data**
+([how to read it](https://slack.com/help/articles/220556107-How-to-read-Slack-data-exports)). `import` reads the zip
+or the folder it unzips to, and saves its channels, private channels, DMs and group DMs into the copy on your
+computer, as a sync would have saved them. Threads, reactions and file details come along; the files themselves stay
+in Slack, and their links lose the access token an export puts in them. Joins, topic changes and renames become chat
+events. Nothing connects to Slack.
+
+- The export must be of the profile's workspace, and the profile must be signed in once, so `slk` knows who you are.
+- What the copy already holds stays as it is: a second import, or a sync after it, adds no copies.
+- DMs, group DMs and private channels you are not in are skipped. A public channel you are not in is kept, marked
+  `public`.
+- A zip over 2 GB is refused: unzip it and import the folder.
+- `--dry-run` counts what it would add and skip, and changes nothing. Writing asks for `--yes`
+  (`permissions.store.import`, `ask` by default).
+
 ## Reply, edit or react
 
 ```sh
