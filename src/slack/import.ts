@@ -22,7 +22,7 @@ const refuseOtherWorkspace = (exported: SlackExport, self: Self, profile: string
       `this export is of Slack workspace ${exported.team}, and profile ${profile} is ${self.team} — ` +
         "import it into a profile of that workspace",
     )
-  if (exported.users.length > 0 && !exported.users.some((one) => one.id === self.user))
+  if (!exported.users.some((one) => one.id === self.user))
     throw new CliError(
       "validation_error",
       `this export's users.json has no ${self.user}, whom profile ${profile} signs in as — ` +

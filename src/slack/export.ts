@@ -189,14 +189,17 @@ export const readSlackExport = (all: readonly ExportFile[], self: Self): SlackEx
   // An Enterprise Grid export lists the whole organisation, whose people's team_id may be another workspace's.
   const enterprise = !files.has("users.json") && files.has("org_users.json")
   const userList = parsed(files.get("users.json") ?? files.get("org_users.json"))
-  if (userList === undefined)
-    throw new CliError("validation_error", "this Slack export holds no users.json, so whose workspace it is is unknown")
   const users = v.is(v.array(v.unknown()), userList)
     ? userList.flatMap((one) => {
         const user = v.safeParse(wireUser, one)
         return user.success ? [user.output] : []
       })
     : []
+  if (users.length === 0)
+    throw new CliError(
+      "validation_error",
+      "this Slack export has no readable users.json, so whose workspace it is is unknown",
+    )
   const names = new Map<string, string>(users.map((one) => [one.id, nameOf(one)]))
   const handles = new Map(users.map((one) => [one.id, one.name ?? one.id]))
 

@@ -46,7 +46,8 @@ export const importCommand = (): Command =>
         "left as it is, so a second import or a later sync adds no copies. Threads, reactions and file details come " +
         "along; files are named, never downloaded, and their links lose any token. Joins, topic changes and the " +
         "like become chat events. DMs and private channels you are not in are skipped. The export must be of the " +
-        "profile's workspace. Nothing connects to Slack. Asks for --yes unless permissions.store.import is allow",
+        "profile's workspace. Nothing connects to Slack. Asks for --yes unless permissions.store.import is allow; " +
+        "an agent over MCP, with no one to add --yes, goes ahead",
     )
     .argument("<path>", "the export's zip, or the folder it unzips to")
     .option("--dry-run", "count what would be added and skipped; change nothing")
@@ -54,9 +55,9 @@ export const importCommand = (): Command =>
       const context = messengerContext(this, SLACK)
       const dryRun = this.opts<{ dryRun?: boolean }>().dryRun === true
       const yes = this.optsWithGlobals<{ yes?: boolean }>().yes === true
+      if (!dryRun) refuseUnpermitted(context, yes)
       const answer = await context.withStore(
         async (store, account) => {
-          if (!dryRun) refuseUnpermitted(context, yes)
           const counts = await importSlackExport(store, account, path, { write: !dryRun, profile: context.profile })
           return { profile: context.profile, account: account.account, dryRun, ...counts }
         },

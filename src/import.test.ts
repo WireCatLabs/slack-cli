@@ -270,7 +270,9 @@ describe("slk <profile> import", () => {
   it("refuses an export without users.json, which cannot say whose workspace it is", async () => {
     const { "users.json": _users, ...rest } = exportFiles()
     const ran = await imported([zipAt(rest), "--yes"])
-    expect(JSON.parse(ran.err).error.message).toContain("no users.json")
+    expect(JSON.parse(ran.err).error.message).toContain("no readable users.json")
+    const broken = await imported([zipAt({ ...rest, "users.json": { not: "a list" } }, "broken.zip"), "--yes"])
+    expect(JSON.parse(broken.err).error.message).toContain("no readable users.json")
     expect((await stored(GENERAL)).chats).toEqual([])
   })
 

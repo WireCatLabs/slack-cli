@@ -67,6 +67,8 @@ in Slack, and their links lose the access token an export puts in them. Joins, t
 events. Nothing connects to Slack.
 
 - The export must be of the profile's workspace, and the profile must be signed in once, so `slk` knows who you are.
+  For an Enterprise Grid export (`org_users.json`), only your user id is checked: pick the profile of the right
+  workspace yourself.
 - What the copy already holds stays as it is: a second import, or a sync after it, adds no copies.
 - DMs, group DMs and private channels you are not in are skipped. A public channel you are not in is kept, marked
   `public`.

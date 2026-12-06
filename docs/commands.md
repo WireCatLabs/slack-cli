@@ -2125,7 +2125,7 @@ slk store recover run
 
 ## `slk import`
 
-load a Slack workspace export (the zip from Workspace settings → Import/Export data, or its unzipped folder) into this profile's local store, keyed as a sync keys chats and messages: what the store already holds is left as it is, so a second import or a later sync adds no copies. Threads, reactions and file details come along; files are named, never downloaded, and their links lose any token. Joins, topic changes and the like become chat events. DMs and private channels you are not in are skipped. The export must be of the profile's workspace. Nothing connects to Slack. Asks for --yes unless permissions.store.import is allow
+load a Slack workspace export (the zip from Workspace settings → Import/Export data, or its unzipped folder) into this profile's local store, keyed as a sync keys chats and messages: what the store already holds is left as it is, so a second import or a later sync adds no copies. Threads, reactions and file details come along; files are named, never downloaded, and their links lose any token. Joins, topic changes and the like become chat events. DMs and private channels you are not in are skipped. The export must be of the profile's workspace. Nothing connects to Slack. Asks for --yes unless permissions.store.import is allow; an agent over MCP, with no one to add --yes, goes ahead
 
 **Changes something on this computer only.**
 
