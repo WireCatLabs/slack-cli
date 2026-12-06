@@ -1386,7 +1386,7 @@ slk messages sync [chat] [options]
 | `--since-time <time>` | stop once it reaches messages older than this: ISO 8601, or 2h / 1d ago. |
 | `--last <n>` | stop once the newest n messages are held. |
 | `--catch-up` | prepare local search after this run; overrides search_catch_up. |
-| `--no-catch-up` | skip local preparation after this run. |
+| `--no-catch-up` | skip building conversations and embedding messages after this run, which a sync does by default until its deadline. |
 | `--catch-up-chunks <n>` | at most this many local vector chunks. |
 | `--catch-up-messages <n>` | skip a graph rebuild larger than this many messages. |
 | `--catch-up-time <duration>` | local preparation time budget, 30s by default. |
@@ -1396,7 +1396,7 @@ slk messages sync [chat] [options]
 | `--dry-run` | only estimate how many messages, requests and minutes a full fetch would still take — from the store, no request. |
 | `--query <query>` | store what `search messages <query>` finds on the messenger's server and shows unstored; not with a chat or --all. |
 
-**Returns:** message sync — chat, held, ranges, missing, requests, runs, seconds, fetched, and 22 more; every field: slk commands info messages sync
+**Returns:** message sync — chat, held, ranges, missing, requests, runs, seconds, fetched, and 23 more; every field: slk commands info messages sync
 
 **Example:** `slk personal messages sync "Book club" --last 100`
 
