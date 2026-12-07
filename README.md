@@ -29,15 +29,22 @@ from the result. A command it may not run stops with a clear refusal before anyt
 
 ## Quick start
 
+In [WireCat Desktop](https://wirecat.dev/en/download), add Slack from the tool list and paste the User OAuth Token of
+your own Slack app when it asks. Or in a terminal:
+
 ```sh
-pnpm install
-pnpm build
-node dist/bin/slack.js doctor
+npm install -g @wirecat/slack-cli
+slk skill install             # the agent skill, for Claude Code, Codex, Gemini CLI and OpenClaw
+slk personal setup            # make your Slack app and sign in, one step at a time
+slk personal chats list
 ```
 
-Once it is on npm: `npm install -g @wirecat/slack-cli`, then `slk doctor`. The command is `slk`, and `wcat-slk`
-beside it; not `slack`, which [Slack's own developer CLI](https://docs.slack.dev/tools/slack-cli/) installs. Every command that uses an account
-starts with a profile, a name you choose: `slk personal config show`.
+`personal` is a profile, a name you choose for one workspace. It is the first word of every command that uses the
+account, and none is ever assumed. The command is `slk`, and `wcat-slk` beside it, not `slack`, which
+[Slack's own developer CLI](https://docs.slack.dev/tools/slack-cli/) installs.
+
+You need Node.js 22.16 or a later 22.x, or Node.js 24 or later. `slk doctor` needs no network and shows what is set
+up.
 
 ## Sign in with your own Slack app
 
@@ -50,7 +57,7 @@ before it asks for the token.
 
 1. Sign in to Slack in your browser, in the workspace slk should read: [slack.com/signin](https://slack.com/signin).
 2. Open [Create the app in Slack](https://api.slack.com/apps?new_app=1&manifest_json=%7B%22_metadata%22%3A%7B%22major_version%22%3A2%2C%22minor_version%22%3A1%7D%2C%22display_information%22%3A%7B%22name%22%3A%22WireCat%20slk%22%2C%22description%22%3A%22Your%20own%20Slack%2C%20read%20and%20written%20as%20you%20by%20the%20slk%20CLI%20on%20your%20computer.%22%7D%2C%22oauth_config%22%3A%7B%22scopes%22%3A%7B%22user%22%3A%5B%22channels%3Ahistory%22%2C%22groups%3Ahistory%22%2C%22im%3Ahistory%22%2C%22mpim%3Ahistory%22%2C%22channels%3Aread%22%2C%22groups%3Aread%22%2C%22im%3Aread%22%2C%22mpim%3Aread%22%2C%22users%3Aread%22%2C%22users%3Aread.email%22%2C%22search%3Aread%22%2C%22reactions%3Aread%22%2C%22files%3Aread%22%2C%22pins%3Aread%22%2C%22usergroups%3Aread%22%2C%22chat%3Awrite%22%2C%22reactions%3Awrite%22%2C%22files%3Awrite%22%2C%22pins%3Awrite%22%2C%22channels%3Awrite%22%2C%22groups%3Awrite%22%2C%22im%3Awrite%22%2C%22mpim%3Awrite%22%5D%7D%7D%2C%22settings%22%3A%7B%22org_deploy_enabled%22%3Afalse%2C%22socket_mode_enabled%22%3Afalse%2C%22token_rotation_enabled%22%3Afalse%7D%7D). Slack opens **Create New App** with
-   [docs/slack-app-manifest.json](docs/slack-app-manifest.json) filled in. Choose your workspace and click **Next**
+   [docs/slack-app-manifest.json](https://github.com/WireCatLabs/slack-cli/blob/main/docs/slack-app-manifest.json) filled in. Choose your workspace and click **Next**
    until you see **Create**, then click **Create**. The app asks only for what the commands use: reading channels,
    direct messages, people, files, reactions and pins, searching, and sending as you. If the link does not open the
    form: **Create New App** → **From a manifest** at [api.slack.com/apps](https://api.slack.com/apps), choose the
@@ -99,7 +106,7 @@ to delete a message. Each write is kept as a run in `slk personal runs list`. To
 `slk personal config set permissions.messages.send deny`. To stop the API's writes, make the group read-only with
 `slk personal config set permissions.api readonly`, or refuse one operation, as in
 `slk personal config set permissions.api.reminders.add deny`. `slk api list` names the operations, and
-[settings](docs/configuration.md#permissions) lists the keys and their defaults.
+[settings](https://github.com/WireCatLabs/slack-cli/blob/main/docs/configuration.md#permissions) lists the keys and their defaults.
 
 ## What it can do
 
@@ -128,23 +135,23 @@ Read your workspace with the same commands as every WireCat messenger CLI:
 Slack does not say when a message was deleted, so a message saved by a sync stays saved. A write with no answer from
 Slack exits with `14` and is never sent again by itself: read the chat before you repeat it.
 
-[docs/commands.md](docs/commands.md) lists every command, and `--help` after any of them shows its flags.
+[docs/commands.md](https://github.com/WireCatLabs/slack-cli/blob/main/docs/commands.md) lists every command, and `--help` after any of them shows its flags.
 
 ## Settings and permissions
 
-`slk personal config show` prints the profile's settings. See [docs/configuration.md](docs/configuration.md).
+`slk personal config show` prints the profile's settings. See [docs/configuration.md](https://github.com/WireCatLabs/slack-cli/blob/main/docs/configuration.md).
 
 ## Security
 
-See [docs/security.md](docs/security.md), and [SECURITY.md](SECURITY.md) to report a problem.
+See [docs/security.md](https://github.com/WireCatLabs/slack-cli/blob/main/docs/security.md), and [SECURITY.md](https://github.com/WireCatLabs/slack-cli/blob/main/SECURITY.md) to report a problem.
 
 ## When something goes wrong
 
-Run `slk doctor` and see [docs/troubleshooting.md](docs/troubleshooting.md). Report a bug on
+Run `slk doctor` and see [docs/troubleshooting.md](https://github.com/WireCatLabs/slack-cli/blob/main/docs/troubleshooting.md). Report a bug on
 [GitHub](https://github.com/WireCatLabs/slack-cli/issues).
 
 ## Development
 
 Started from [cli-template](https://github.com/WireCatLabs/cli-template). Its design is in
-[docs/dev/DESIGN.md](docs/dev/DESIGN.md), and the working rules are in [AGENTS.md](AGENTS.md). Published as
+[docs/dev/DESIGN.md](https://github.com/WireCatLabs/slack-cli/blob/main/docs/dev/DESIGN.md), and the working rules are in [AGENTS.md](https://github.com/WireCatLabs/slack-cli/blob/main/AGENTS.md). Published as
 [@wirecat/slack-cli](https://www.npmjs.com/package/@wirecat/slack-cli).
