@@ -27,12 +27,13 @@ it("names the roots on a history page, with the time of each one's newest reply"
 it("lists as recent only the roots sent within the thread window", async () => {
   const chat = workspace()
   const root = daysAgo(3)
+  const reply = daysAgo(2)
   chat.messages[GENERAL]?.push(
     { ts: root, user: ANNA, text: "Recent question" },
-    { ts: daysAgo(2), user: BORIS, text: "Recent answer", thread_ts: root },
+    { ts: reply, user: BORIS, text: "Recent answer", thread_ts: root },
   )
   const adapter = adapterOf(chat)
-  expect(await adapter.recentThreadRoots?.(GENERAL)).toEqual([{ id: root, lastReplyAt: timeOf(daysAgo(2)) }])
+  expect(await adapter.recentThreadRoots?.(GENERAL)).toEqual([{ id: root, lastReplyAt: timeOf(reply) }])
 })
 
 it("reads one thread's replies, without its root, after a time or whole", async () => {
