@@ -97,7 +97,7 @@ it("a denied command is offered as unavailable and refused before any request (W
   }
 })
 
-it("an agent never deletes for everyone: messages delete and the raw api deletes are refused as permissions (WC-PERM-11)", async () => {
+it("an agent never deletes for everyone: messages delete and the raw api deletes are not offered over MCP, and a call says the owner runs them (WC-PERM-11)", async () => {
   const file = join(process.env.SLACK_CONFIG_DIR ?? "", "config.json")
   mkdirSync(join(file, ".."), { recursive: true })
   writeFileSync(file, JSON.stringify({ profiles: { personal: { permissions: { api: "allow", messages: "allow" } } } }))
@@ -112,6 +112,9 @@ it("an agent never deletes for everyone: messages delete and the raw api deletes
       const refused = await mcp.call("slk_write", { command, arguments: args })
       expect(refused.isError, command).toBe(true)
       expect(JSON.stringify(refused.body), command).toContain("permission_error")
+      expect(JSON.stringify(refused.body), command).toContain("is not offered over MCP")
+      const found = await mcp.call("slk_tools_search", { query: command })
+      expect(JSON.stringify(found.body), command).not.toContain(`"command":"${command}"`)
     }
     expect(service.calls.filter((one) => one.method.includes("delete"))).toEqual([])
   } finally {

@@ -1,7 +1,8 @@
 import { CliError } from "@wirecat/cli-base"
 import { apiCommandPath } from "@wirecat/cli-base/codegen"
+import { annotate } from "@wirecat/cli-base/commands"
 import { retrying } from "@wirecat/cli-base/http"
-import { environmentOf, hostsFetch, serviceApiCommand } from "@wirecat/cli-core"
+import { environmentOf, hostsFetch, overrideSharedContract, serviceApiCommand } from "@wirecat/cli-core"
 import type { Command } from "commander"
 import { API, configuration } from "../config.js"
 import { contextOf, pacerFor, type ServiceEnvironment, tokenOf } from "../context.js"
@@ -41,10 +42,19 @@ const pathUnder = (group: Command, action: Command) => {
 
 /**
  * An agent never runs a raw delete: `chat delete` removes a message for everyone, and the rest cannot be undone
- * either (WC-PERM-11). The owner still can, on the command line.
+ * either (WC-PERM-11). The owner still can, on the command line. Kept off MCP, so the catalogue does not offer what
+ * every call would refuse; the hook still refuses an agent's run that reaches it.
  */
-const ownerDeletesOnly = (group: Command) =>
-  group.hook("preAction", (_, action) => {
+const ownerDeletesOnly = (group: Command) => {
+  const offMcp = (at: Command) => {
+    if (DESTRUCTIVE.has(pathUnder(group, at)))
+      overrideSharedContract(at, "an agent never runs a raw delete (WC-PERM-11)", (command) =>
+        annotate(command, { mcp: false }),
+      )
+    at.commands.forEach(offMcp)
+  }
+  group.commands.forEach(offMcp)
+  return group.hook("preAction", (_, action) => {
     const path = pathUnder(group, action)
     if (environmentOf(action).agent && DESTRUCTIVE.has(path))
       throw new CliError(
@@ -55,6 +65,7 @@ const ownerDeletesOnly = (group: Command) =>
         },
       )
   })
+}
 
 export const apiCommand = (): Command =>
   ownerDeletesOnly(
