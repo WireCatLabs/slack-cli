@@ -89,18 +89,23 @@ const slackChats = () => {
 /** Slack deletes for everyone only: a delete without --for-everyone is refused before anyone is asked to confirm. */
 const slackMessages = () => {
   const messages = messagesCommand(SLACK)
-  messages.commands
-    .find((one) => one.name() === "delete")
-    ?.hook("preAction", (command) => {
-      // An agent is refused by cli-core's delete itself, as a permission and not a missing flag (WC-PERM-11).
-      if (environmentOf(command).agent) return
-      if (command.opts().forEveryone !== true)
-        throw new CliError(
-          "validation_error",
-          `${SERVICE} deletes a message for everyone in the chat, never for you alone; add --for-everyone`,
-          { sent: false },
-        )
-    })
+  const remove = messages.commands.find((one) => one.name() === "delete")
+  if (remove)
+    overrideSharedContract(
+      remove,
+      "Slack deletes only for everyone, which an agent never does (WC-PERM-11)",
+      (command) => annotate(command, { mcp: false }),
+    )
+  remove?.hook("preAction", (command) => {
+    // An agent is refused by cli-core's delete itself, as a permission and not a missing flag (WC-PERM-11).
+    if (environmentOf(command).agent) return
+    if (command.opts().forEveryone !== true)
+      throw new CliError(
+        "validation_error",
+        `${SERVICE} deletes a message for everyone in the chat, never for you alone; add --for-everyone`,
+        { sent: false },
+      )
+  })
   const send = messages.commands.find((one) => one.name() === "send")
   if (send)
     overrideSharedContract(send, "Slack can show a thread reply in the channel too (reply_broadcast)", (command) =>
