@@ -21,7 +21,7 @@ dots, such as `messages.send`, or a part of it, such as `messages`. There are fo
 | --- | --- |
 | `allow` | The command runs. |
 | `ask` | In a terminal, the command waits for your yes; `--yes` answers it. Over MCP, the command runs. |
-| `readonly` | Reads run, writes are refused. |
+| `readonly` | Nothing changes in Slack. Reads run, and so does what changes only this computer: a sync, a download, tags. |
 | `deny` | The command is refused. |
 
 The writes you meet most often all start at `ask`:
@@ -45,7 +45,7 @@ slk personal config set permissions.messages.send deny
 slk personal config set permissions.messages readonly
 ```
 
-The first line stops sending only. The second keeps every read of messages and refuses every change to them.
+The first line stops sending only. The second keeps every read of messages, and their downloads, and refuses every change to them in Slack.
 `slk personal config set permissions.api readonly` does the same for the whole `api` group. To make
 one MCP server stricter than the profile, start it with `--permission`, as in
 `slk personal mcp serve --permission messages.send=deny`. `SLACK_READ_ONLY=1` refuses every write, whatever the
