@@ -130,7 +130,7 @@ const FIRST: Record<string, readonly string[]> = {
 
 const SKIP: Record<string, string> = {
   "messages link":
-    "asks for the remembered account before connecting, which a first run on SLACK_TOKEN alone has not saved yet; " +
+    "asks for the remembered account before connecting, which a first run on WCSLACK_TOKEN alone has not saved yet; " +
     "src/writes.test.ts links a message",
   ...Object.fromEntries(
     API.manifest.operations.map((operation) => [
@@ -192,7 +192,7 @@ const answering = () => ({
   keyring: signedIn(),
   fetch: fakeSlack({}, FAKE_TOKEN, pinnedWorkspace()).fetch,
   stdin: stdin(),
-  env: { SLACK_TOKEN: FAKE_TOKEN },
+  env: { WCSLACK_TOKEN: FAKE_TOKEN },
 })
 
 describe("each remote command runs inside cli-core's run", () => {
@@ -201,7 +201,7 @@ describe("each remote command runs inside cli-core's run", () => {
     commands: FIRST,
     skip: { ...SKIP, ...Object.fromEntries(Object.keys(WRITES).map((path) => [path, WRITE_REASON])) },
     answering,
-    silent: () => ({ keyring: signedIn(), fetch: neverAnswers, stdin: stdin(), env: { SLACK_TOKEN: FAKE_TOKEN } }),
+    silent: () => ({ keyring: signedIn(), fetch: neverAnswers, stdin: stdin(), env: { WCSLACK_TOKEN: FAKE_TOKEN } }),
   })
   for (const one of cases) it(one.name, () => one.run())
 })
@@ -216,7 +216,7 @@ describe("each write runs inside cli-core's run, and a write Slack never answers
       keyring: signedIn(),
       fetch: writesNeverAnswer(),
       stdin: stdin(),
-      env: { SLACK_TOKEN: FAKE_TOKEN },
+      env: { WCSLACK_TOKEN: FAKE_TOKEN },
     }),
   })
   for (const one of cases) it(one.name, () => one.run())

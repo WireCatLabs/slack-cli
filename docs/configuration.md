@@ -48,7 +48,7 @@ slk personal config set permissions.messages readonly
 The first line stops sending only. The second keeps every read of messages, and their downloads, and refuses every change to them in Slack.
 `slk personal config set permissions.api readonly` does the same for the whole `api` group. To make
 one MCP server stricter than the profile, start it with `--permission`, as in
-`slk personal mcp serve --permission messages.send=deny`. `SLACK_READ_ONLY=1` refuses every write, whatever the
+`slk personal mcp serve --permission messages.send=deny`. `WCSLACK_READ_ONLY=1` refuses every write, whatever the
 permissions say. `slk personal messages send "#general" "Ship it" --dry-run` shows the key and level a command
 checks, and sends nothing.
 

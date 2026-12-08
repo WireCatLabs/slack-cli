@@ -39,7 +39,7 @@ const byId = (list: Item[], id: string) => list.find((one) => one.id === id)
 // Each test reads its own local store: --offline answers from what earlier tests synced otherwise.
 beforeEach(() => {
   const state = mkdtempSync(join(tmpdir(), "slack-state-"))
-  process.env.SLACK_STATE_DIR = state
+  process.env.WCSLACK_STATE_DIR = state
   process.env.MESSAGING_STORE = join(state, "wirecat.db")
   remembered()
 })
@@ -362,8 +362,8 @@ describe("messages sync", () => {
   })
 })
 
-describe("a token from SLACK_TOKEN", () => {
-  const fromEnvironment = { SLACK_TOKEN: FAKE_TOKEN }
+describe("a token from WCSLACK_TOKEN", () => {
+  const fromEnvironment = { WCSLACK_TOKEN: FAKE_TOKEN }
 
   it("**asks auth.test whose it is and remembers it**, so a profile never signed in here syncs", async () => {
     rmSync(accountFile(), { force: true })
@@ -387,7 +387,7 @@ describe("a token from SLACK_TOKEN", () => {
       env: fromEnvironment,
     })
     expect(ran.json()).toMatchObject({ error: { code: "validation_error" } })
-    expect(ran.err).toContain("SLACK_TOKEN belongs to T0SYNTH01:U0SYNTH01")
+    expect(ran.err).toContain("WCSLACK_TOKEN belongs to T0SYNTH01:U0SYNTH01")
     expect(service.calls.map((one) => one.method)).toEqual(["auth.test"])
     expect(recalledAccount(IDENTITY, "slack", "personal", process.env)?.account).toBe("T0OTHER01:U0OTHER01")
   })
