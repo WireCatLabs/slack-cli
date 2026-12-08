@@ -284,4 +284,13 @@ describe("slk <profile> import", () => {
     expect(JSON.parse(denied.err).error.code).toBe("permission_error")
     expect((await stored(GENERAL)).chats).toEqual([])
   })
+
+  it("runs under a readonly store.import, which changes nothing in Slack, still only with --yes", async () => {
+    expect((await runCli(["personal", "config", "set", "permissions.store.import", "readonly"])).code).toBe(0)
+    const asked = await imported([zipAt(exportFiles())])
+    expect(JSON.parse(asked.err).error.code).toBe("confirmation_required")
+    const ran = await imported([zipAt(exportFiles()), "--yes"])
+    expect(ran.code, ran.err).toBe(0)
+    expect((await stored(GENERAL)).chats).toContain(GENERAL)
+  })
 })

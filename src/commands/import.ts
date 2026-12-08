@@ -14,13 +14,17 @@ import { importSlackExport, SLACK } from "../messenger.js"
 
 const PERMISSION = "store.import"
 
-/** The same gate as cli-core's `store import`: `ask` by default, so an unattended run needs --yes. */
+/**
+ * `ask` by default, so an unattended run needs --yes. `readonly` asks the same way: unlike cli-core's `store import`,
+ * which replaces the store, this one only adds to it and changes nothing in Slack, so it is no change of the source.
+ */
 const refuseUnpermitted = (context: MessengerContext, yes: boolean) => {
   const { settings } = context
   const { level, key } = levelFor(settings.permissions, PERMISSION)
-  if (level === "allow" || (level === "ask" && (yes || context.agent))) return
+  const asks = level === "ask" || level === "readonly"
+  if (level === "allow" || (asks && (yes || context.agent))) return
   const source = `permissions.${key} is ${level}, from the ${settings.permissionSources[key ?? ""] ?? "default"}`
-  if (level === "ask")
+  if (asks)
     throw new CliError(
       "confirmation_required",
       `import writes into profile ${settings.profile}'s store (${source}) — ` +

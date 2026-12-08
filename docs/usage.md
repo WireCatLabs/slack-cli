@@ -74,7 +74,8 @@ events. Nothing connects to Slack.
   `public`.
 - A zip over 2 GB is refused: unzip it and import the folder.
 - `--dry-run` counts what it would add and skip, and changes nothing. Writing asks for `--yes`
-  (`permissions.store.import`, `ask` by default).
+  (`permissions.store.import`, `ask` by default). `readonly` asks the same way, since an import changes nothing in
+  Slack; `deny` refuses it.
 
 ## Reply, edit or react
 
