@@ -33,7 +33,7 @@ In [WireCat Desktop](https://wirecat.dev/en/download), add Slack from the tool l
 your own Slack app when it asks. Or in a terminal:
 
 ```sh
-npm install -g @wirecat/slack-cli
+pnpm add -g @wirecat/slack-cli   # or: npm install -g @wirecat/slack-cli
 slk skill install             # the agent skill, for Claude Code, Codex, Gemini CLI and OpenClaw
 slk personal setup            # make your Slack app and sign in, one step at a time
 slk personal chats list
@@ -45,6 +45,8 @@ account, and none is ever assumed. The command is `slk`, and `wcat-slk` beside i
 
 You need Node.js 22.16 or a later 22.x, or Node.js 24 or later. `slk doctor` needs no network and shows what is set
 up.
+
+More: [install and sign in](https://github.com/WireCatLabs/slack-cli/blob/main/docs/installation.md).
 
 ## Sign in with your own Slack app
 
@@ -113,7 +115,7 @@ to delete a message. Each write is kept as a run in `slk personal runs list`. To
 Read your workspace with the same commands as every WireCat messenger CLI:
 
 - `slk personal chats list` lists the channels, DMs and group DMs you are in. `chats show '#general'` shows one,
-  with its members; a DM also shows its unread count. `chats members list '#general'` lists who is in a channel.
+  with its members, and a DM also shows its unread count. `chats members list '#general'` lists who is in a channel.
 - `slk personal messages list '#general'` reads recent messages as plain text, with names in place of user ids.
   `messages list '#general' topic:<ts>` reads one thread. `messages show` and `messages context` open one message
   and the messages around it.
@@ -121,7 +123,7 @@ Read your workspace with the same commands as every WireCat messenger CLI:
   `files.slack.com`, and the token goes only there.
 - `slk personal messages sync '#general'` saves a channel's history on this computer, with new replies of threads
   up to 14 days old (`thread_window_days`). `slk personal search messages "invoice"` asks Slack's own search and
-  that copy at once; `search all` does too, and adds notes and other tools' messages from the copy.
+  that copy at once. `search all` does too, and adds notes and other tools' messages from the copy.
 - `slk personal import ~/Downloads/export.zip --yes` loads a Slack workspace export, the zip or its unzipped folder,
   into that copy, with threads, reactions and file details, as a sync would have saved them. Nothing connects to
   Slack, and a second import or a later sync adds no copies.
