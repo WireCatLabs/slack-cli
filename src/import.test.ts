@@ -124,7 +124,7 @@ let root: string
 
 beforeEach(() => {
   root = mkdtempSync(join(tmpdir(), "slack-import-"))
-  process.env.SLACK_STATE_DIR = join(root, "state")
+  process.env.WCSLACK_STATE_DIR = join(root, "state")
   process.env.MESSAGING_STORE = join(root, "wirecat.db")
   remembered()
 })

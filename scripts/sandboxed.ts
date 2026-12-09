@@ -11,7 +11,7 @@ if (!command) {
   process.exit(2)
 }
 const home = mkdtempSync(join(tmpdir(), "slack-sandbox-"))
-const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => !/^(XDG_|SLACK_)/.test(name)))
+const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => !/^(XDG_|WCSLACK_)/.test(name)))
 const run = spawnSync(command, args, {
   stdio: "inherit",
   shell: process.platform === "win32",
@@ -27,10 +27,10 @@ const run = spawnSync(command, args, {
     XDG_CACHE_HOME: join(home, ".cache"),
     MESSAGING_STORE: join(home, "store.db"),
     WIRECAT_STATE_DIR: join(home, "wirecat"),
-    SLACK_CONFIG_DIR: join(home, "slack", "config"),
-    SLACK_STATE_DIR: join(home, "slack", "state"),
-    SLACK_CACHE_DIR: join(home, "slack", "cache"),
-    SLACK_NO_UPDATE_CHECK: "1",
+    WCSLACK_CONFIG_DIR: join(home, "slack", "config"),
+    WCSLACK_STATE_DIR: join(home, "slack", "state"),
+    WCSLACK_CACHE_DIR: join(home, "slack", "cache"),
+    WCSLACK_NO_UPDATE_CHECK: "1",
     // A throwaway HOME does not hide the keyring: D-Bus still reaches it.
     DBUS_SESSION_BUS_ADDRESS: "disabled:",
   },

@@ -63,7 +63,7 @@ const recent = (count: number, extra: (at: number) => Partial<FakeMessage> = () 
 
 beforeEach(() => {
   const state = mkdtempSync(join(tmpdir(), "slack-state-"))
-  process.env.SLACK_STATE_DIR = state
+  process.env.WCSLACK_STATE_DIR = state
   process.env.MESSAGING_STORE = join(state, "wirecat.db")
   remembered()
 })

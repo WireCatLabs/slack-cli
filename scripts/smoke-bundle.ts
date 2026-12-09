@@ -13,7 +13,7 @@ import { join } from "node:path"
 const COMMAND = "slk"
 // The bin file keeps the package's name; the command it installs is `slk`.
 const BIN = "slack"
-const PREFIX = "SLACK"
+const PREFIX = "WCSLACK"
 
 const runtime = "Bun" in globalThis ? "bun" : "node"
 const failures: string[] = []

@@ -33,7 +33,7 @@ const tokensOf = (env: NodeJS.ProcessEnv, keyring?: ConstructorParameters<typeof
   new ProfileTokenStore({ app: IDENTITY, env, keyring })
 
 /**
- * Whose token this is. `session start` checked a saved token and remembered its account; one from SLACK_TOKEN never
+ * Whose token this is. `session start` checked a saved token and remembered its account; one from WCSLACK_TOKEN never
  * went through it, so it is asked of `auth.test` every run, remembered, and refused when the profile already holds
  * another person's or workspace's messages.
  */
@@ -44,7 +44,7 @@ const accountOf = async (command: Command, slack: SlackClient, profile: string, 
   if (remembered && remembered !== id)
     throw new CliError(
       "validation_error",
-      `SLACK_TOKEN belongs to ${id}, not to ${remembered}, whose messages profile ${profile} holds; use another profile`,
+      `${IDENTITY.envPrefix}_TOKEN belongs to ${id}, not to ${remembered}, whose messages profile ${profile} holds; use another profile`,
     )
   if (!remembered) rememberAccount(IDENTITY, profile, id, env)
   return id
@@ -60,7 +60,7 @@ export const SLACK: Messenger = {
   name: SERVICE,
   resolveSettings: configuration.resolveSettings,
   // Read without the keyring, which a listing of profiles must not open: `session start` remembers the account, and a
-  // token from SLACK_TOKEN signs every profile in.
+  // token from WCSLACK_TOKEN signs every profile in.
   profileState: (profile, env) =>
     env[`${IDENTITY.envPrefix}_TOKEN`] || recalledAccount(IDENTITY, PROVIDER, profile, env) !== undefined
       ? "signed-in"

@@ -66,16 +66,16 @@ try {
     { encoding: "utf8", env: npmEnv, stdio: "pipe" },
   )
   const env = {
-    ...Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^(XDG_|SLACK_)/.test(key))),
+    ...Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^(XDG_|WCSLACK_)/.test(key))),
     NODE_OPTIONS: "",
     HOME: temp,
     DBUS_SESSION_BUS_ADDRESS: "disabled:",
-    SLACK_CONFIG_DIR: join(temp, "config"),
-    SLACK_STATE_DIR: join(temp, "state"),
-    SLACK_CACHE_DIR: join(temp, "cache"),
+    WCSLACK_CONFIG_DIR: join(temp, "config"),
+    WCSLACK_STATE_DIR: join(temp, "state"),
+    WCSLACK_CACHE_DIR: join(temp, "cache"),
     WIRECAT_STATE_DIR: join(temp, "wirecat"),
     MESSAGING_STORE: join(temp, "never-owner.db"),
-    SLACK_NO_UPDATE_CHECK: "1",
+    WCSLACK_NO_UPDATE_CHECK: "1",
   }
   const bin = join(installed, "node_modules", name, "dist/bin/slack.js")
   const run = (args: string[]) =>

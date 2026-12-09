@@ -12,10 +12,10 @@ root=$(cd -- "$(dirname -- "$0")/.." && pwd)
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
-export SLACK_CONFIG_DIR="$work/config" SLACK_STATE_DIR="$work/state" SLACK_CACHE_DIR="$work/cache"
+export WCSLACK_CONFIG_DIR="$work/config" WCSLACK_STATE_DIR="$work/state" WCSLACK_CACHE_DIR="$work/cache"
 export MESSAGING_STORE="$work/wirecat.db"
 export DBUS_SESSION_BUS_ADDRESS="disabled:"
-unset SLACK_TOKEN
+unset WCSLACK_TOKEN
 cli=(node "$root/dist/bin/slack.js")
 
 pnpm --dir "$root" -s build >/dev/null

@@ -72,7 +72,7 @@ export const slackFor = (command: Command, token: string, events?: EventSink) =>
   })
 }
 
-/** Whether the profile's token comes from SLACK_TOKEN, which never went through `session start`. */
+/** Whether the profile's token comes from WCSLACK_TOKEN, which never went through `session start`. */
 export const tokenFromEnvironment = (command: Command) => {
   const { profile, tokens } = contextOf(command)
   return tokens.read(profile)?.source === "environment"
@@ -80,7 +80,7 @@ export const tokenFromEnvironment = (command: Command) => {
 
 /**
  * The profile's saved token, or an authentication error that says how to sign in. Read before any request; one from
- * `SLACK_TOKEN` skips `session start`, so it is refused here as there.
+ * `WCSLACK_TOKEN` skips `session start`, so it is refused here as there.
  */
 export const tokenOf = (command: Command): string => {
   const { profile, tokens, env, settings } = contextOf(command)

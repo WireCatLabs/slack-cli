@@ -5489,7 +5489,7 @@
     "storeReset": null,
     "storage": {
       "app": "slack-cli",
-      "env": "SLACK"
+      "env": "WCSLACK"
     },
     "settings": null,
     "accountRemove": {

@@ -71,7 +71,7 @@ it("doctor --online answers even when npm cannot be reached", async () => {
 })
 
 it("a denied command is offered as unavailable and refused before any request (WC-PERM-23)", async () => {
-  const file = join(process.env.SLACK_CONFIG_DIR ?? "", "config.json")
+  const file = join(process.env.WCSLACK_CONFIG_DIR ?? "", "config.json")
   mkdirSync(join(file, ".."), { recursive: true })
   writeFileSync(file, JSON.stringify({ profiles: { personal: { permissions: { "api.auth.test": "deny" } } } }))
   const service = fakeSlack()
@@ -98,7 +98,7 @@ it("a denied command is offered as unavailable and refused before any request (W
 })
 
 it("an agent never deletes for everyone: messages delete and the raw api deletes are not offered over MCP, and a call says the owner runs them (WC-PERM-11)", async () => {
-  const file = join(process.env.SLACK_CONFIG_DIR ?? "", "config.json")
+  const file = join(process.env.WCSLACK_CONFIG_DIR ?? "", "config.json")
   mkdirSync(join(file, ".."), { recursive: true })
   writeFileSync(file, JSON.stringify({ profiles: { personal: { permissions: { api: "allow", messages: "allow" } } } }))
   const service = fakeSlack()

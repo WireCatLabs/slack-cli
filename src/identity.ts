@@ -10,7 +10,7 @@ export const PACKAGE = "@wirecat/slack-cli"
 export const IDENTITY: AppIdentity = {
   command: "slk",
   appName: "slack-cli",
-  envPrefix: "SLACK",
+  envPrefix: "WCSLACK",
   description: "Your Slack workspace from the command line, for you and your AI agents",
   version: VERSION,
   issues: "https://github.com/WireCatLabs/slack-cli/issues/new",

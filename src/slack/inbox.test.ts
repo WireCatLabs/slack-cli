@@ -102,7 +102,7 @@ it("stops asking when its time is spent, within a command's 30 s, and says how m
   expect(answer?.left).toContainEqual(expect.stringMatching(/^time ran out: counted 4 of \d+ DMs/))
 })
 
-afterEach(() => rmSync(join(process.env.SLACK_CONFIG_DIR ?? "", "config.json"), { force: true }))
+afterEach(() => rmSync(join(process.env.WCSLACK_CONFIG_DIR ?? "", "config.json"), { force: true }))
 
 const following = async (...settings: [string, string][]) => {
   for (const [key, value] of settings) {

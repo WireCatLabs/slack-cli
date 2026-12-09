@@ -9,8 +9,8 @@ import { IDENTITY } from "./identity.js"
 import { FAKE_TOKEN } from "./testing/fake-slack.js"
 import { runCli } from "./testing/harness.js"
 
-const configFile = join(process.env.SLACK_CONFIG_DIR ?? "", "config.json")
-const upload = join(process.env.SLACK_CONFIG_DIR ?? "", "..", "upload.bin")
+const configFile = join(process.env.WCSLACK_CONFIG_DIR ?? "", "config.json")
+const upload = join(process.env.WCSLACK_CONFIG_DIR ?? "", "..", "upload.bin")
 const withPermissions = (permissions: Record<string, string>) => {
   mkdirSync(join(configFile, ".."), { recursive: true })
   writeFileSync(configFile, JSON.stringify({ profiles: { personal: { permissions } } }))

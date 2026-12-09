@@ -79,13 +79,13 @@ it("session start refuses a rotating token (xoxe.) before anything is sent, and 
   expect(new ProfileTokenStore({ app: IDENTITY, keyring }).signedIn("personal")).toBe(false)
 })
 
-it("a token from SLACK_TOKEN is refused as session start refuses it, before anything is sent", async () => {
+it("a token from WCSLACK_TOKEN is refused as session start refuses it, before anything is sent", async () => {
   const service = fakeSlack()
   for (const token of ["xoxb-0synth-bot-fake", "xoxe.xoxp-0synth-rotating-fake"]) {
     const ran = await runCli(["personal", "api", "auth", "test", "--json"], {
       keyring: memoryKeyring(),
       service,
-      env: { SLACK_TOKEN: token },
+      env: { WCSLACK_TOKEN: token },
     })
     expect(ran.json()).toMatchObject({ error: { code: "validation_error" } })
     expect(ran.err).not.toContain(token)
