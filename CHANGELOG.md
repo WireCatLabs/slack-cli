@@ -2,6 +2,23 @@
 
 Notable changes to `@wirecat/slack-cli`. One section per version, newest first.
 
+## 0.10.0 — 09.12.2026
+
+### Changed — may break callers
+
+- **Rename `SLACK_*` to `WCSLACK_*`.** From this release slk reads only the `WCSLACK_` names (`WCSLACK_PROFILE`,
+  `WCSLACK_TOKEN`, `WCSLACK_CONFIG_DIR`, `WCSLACK_STATE_DIR`, `WCSLACK_CACHE_DIR`, `WCSLACK_READ_ONLY`,
+  `WCSLACK_NO_UPDATE_CHECK`, …); the old `SLACK_*` names do nothing. Rename them in your shell profile, scripts, cron
+  jobs and systemd units. Schedules saved before keep running. Restart a running `mcp serve` or `mcp server start`.
+
+### Fixed
+
+- **An agent is no longer offered a delete it can never run.** `messages delete` and the raw `api` deletes (`api chat
+  delete`, `api files delete` and the 20 other operations that cannot be undone) are kept off MCP: `slk_tools_search`
+  does not list them, and a call answers that the owner runs them in a terminal. They still run on the command line.
+- **An MCP call answers as the same command in a terminal** (cli-core 3.19.0): the same refusals with the owner's fix
+  line, MCP field names in errors, and option defaults in the tool schemas.
+
 ## 0.9.0 — 08.12.2026
 
 ### Changed — may break callers
