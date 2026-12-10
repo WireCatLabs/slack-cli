@@ -281,7 +281,8 @@ export const readSlackExport = (all: readonly ExportFile[], self: Self): SlackEx
         membershipState: without ? "public" : "joined",
         providerMetadata: { ...chat.providerMetadata, last_read: null },
       },
-      members,
+      // The owner among a DM's members would be a contact of their own.
+      members: kind === "im" ? members.filter((id) => id !== self.user) : members,
       messages,
       events,
     })

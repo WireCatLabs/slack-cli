@@ -231,6 +231,23 @@ describe("slk <profile> import", () => {
     })
   })
 
+  it("**records a DM's person, never the owner**, so contacts and the person lane find them and not the owner", async () => {
+    expect((await imported([zipAt(exportFiles()), "--yes"])).code).toBe(0)
+
+    expect((await stored(DM)).members).toEqual([NADIA])
+    const service = fakeSlack({}, FAKE_TOKEN)
+    const contacts = await runCli(["personal", "contacts", "list", "--offline", "--json"], { service })
+    expect((contacts.json().items as { id: string }[]).map((one) => one.id)).toEqual([NADIA])
+    const owner = await runCli(["personal", "contacts", "list", 'name:"Test Person"', "--offline", "--json"], {
+      service,
+    })
+    expect(owner.json().items).toEqual([])
+    const found = await runCli(["personal", "search", "all", "Nadia lunch", "--json"], { service })
+    expect((found.json().items as { ref: string }[]).map((one) => one.ref)).toContain(
+      `msg:slack/${TEAM}%3A${ME}/${DM}/1760180000.000100`,
+    )
+  })
+
   it("reads the unzipped folder, and a zip that keeps everything under one top folder", async () => {
     const files = exportFiles()
     const nested = Object.fromEntries(Object.entries(files).map(([name, value]) => [`Synth export/${name}`, value]))

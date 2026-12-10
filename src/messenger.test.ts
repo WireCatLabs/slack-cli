@@ -354,6 +354,18 @@ describe("messages sync", () => {
     expect(byId(await stored(service), ts(20))).toMatchObject({ text: "Thanks, reading it" })
   })
 
+  it("**finds a DM's person after a sync**, in contacts and in search all's person lane, never the owner", async () => {
+    const service = slackOf()
+    await runCli(["personal", "chats", "list", "--json"], { service })
+    await runCli(["personal", "messages", "sync", DM, "--pause", "1ms", "--json"], { service })
+    const members = await runCli(["personal", "chats", "members", "list", DM, "--offline", "--json"], { service })
+    expect(items(members).map((one) => one.id)).toEqual([ANNA])
+    const contacts = await runCli(["personal", "contacts", "list", "--offline", "--json"], { service })
+    expect(items(contacts).map((one) => one.id)).toEqual([ANNA])
+    const found = await runCli(["personal", "search", "all", "Anna free", "--json"], { service })
+    expect(items(found).map((one) => one.ref)).toContain(`msg:slack/T0SYNTH01%3AU0SYNTH01/${DM}/${ts(5)}`)
+  })
+
   it("**makes what it synced searchable**, in this CLI and under the slack provider", async () => {
     const service = slackOf()
     await runCli(["personal", "messages", "sync", "general", "--pause", "1ms", "--json"], { service })

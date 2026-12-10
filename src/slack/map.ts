@@ -433,6 +433,8 @@ export const chatOf = (one: Conversation, names: Names): Chat => {
     participantsCount: one.num_members ?? (kind === "im" ? 2 : null),
     archived: one.is_archived === true,
     membershipState: "joined",
+    // A DM's id is `D…`, never its person's `U…`: the store records the person as its member from this.
+    ...(kind === "im" && one.user ? { partnerId: one.user } : {}),
     providerMetadata: {
       slack_kind: kind,
       slack_shared: one.is_ext_shared === true || one.is_org_shared === true ? true : null,

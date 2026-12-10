@@ -711,7 +711,7 @@ people this account has a one-to-one chat with
 
 ### `slk contacts list`
 
-people you have a one-to-one chat with; name: matches the name, your local alias or the @username, notes: your private notes about them
+people you have a one-to-one chat with; name: matches the name, your local alias or the @username, notes: your private notes about them, kind: what the contact is (person, bot, service, organization; -kind:person for all the others)
 
 ```sh
 slk contacts list [query] [options]
@@ -7173,7 +7173,7 @@ slk mcp config [options]
 
 ### `slk mcp add`
 
-add this profile's local MCP server to Codex, Claude Code or Hermes Agent
+add this profile's local MCP server to Codex, Claude Code or Hermes Agent, and say how many of its tools may write
 
 **Changes something on this computer only.**
 
@@ -7187,10 +7187,10 @@ slk mcp add <client> [options]
 
 | Option | What it does |
 |---|---|
-| `--allow-writes` | acknowledge that this profile offers writing tools. |
+| `--allow-writes` | not needed any more: mcp add installs a profile that may write without it. |
 | `--permission <key=level>` | make a permission stricter for this server only, like messages.list=deny; it never loosens the profile; repeat for more keys. |
 
-**Example:** `slk personal mcp add codex --allow-writes`
+**Example:** `slk personal mcp add codex`
 
 ### `slk mcp check`
 
