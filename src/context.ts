@@ -1,4 +1,4 @@
-import { CliError, isCliError } from "@wirecat/cli-base"
+import { CliError, CREDENTIALS_UNREACHABLE, isCliError } from "@wirecat/cli-base"
 import {
   type BaseEnvironment,
   baseContext,
@@ -91,7 +91,7 @@ export const tokenOf = (command: Command): string => {
     // A keyring that cannot be read hides whether a profile this computer has never seen is a typo; as not signed in,
     // cli-core names the profiles here (WC-ACCT-3). A known profile keeps the keyring's own error.
     const unseen = !settings.profilesHere.includes(profile) && !recalledAccount(IDENTITY, PROVIDER, profile, env)
-    if (isCliError(error) && error.code === "configuration_error" && unseen)
+    if (isCliError(error) && error.details.reason === CREDENTIALS_UNREACHABLE && unseen)
       throw new CliError(
         "authentication_error",
         `profile ${profile} is not signed in — run \`${IDENTITY.command} ${profile} session start\``,
