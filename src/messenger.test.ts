@@ -553,7 +553,7 @@ it("**keeps the keyring's own error for a profile this computer knows**", async 
     service: slackOf(),
     keyring: brokenKeyring(),
   })
-  expect(ran.json()).toMatchObject({ error: { code: "configuration_error" } })
+  expect(ran.json()).toMatchObject({ error: { code: "provider_unavailable", reason: "credentials.unreachable" } })
 })
 
 describe("server search", () => {
