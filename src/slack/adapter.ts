@@ -48,6 +48,7 @@ import {
 } from "./map.js"
 import { serverSearch } from "./search.js"
 import { append, later, threadRefresh } from "./threads.js"
+import { wordsOf } from "./words.js"
 import { slackWrites } from "./writes.js"
 
 /** Slack's own cap on `conversations.history` (https://docs.slack.dev/reference/methods/conversations.history/). */
@@ -413,7 +414,7 @@ export const slackAdapter = (options: SlackAdapterOptions): MessengerAdapter => 
   // The owner by id, with or without a name after it, @here, @channel, @everyone, and a group the owner is in, as
   // Slack writes them (https://docs.slack.dev/messaging/formatting-message-text/#mentioning-users).
   const mentionsMe = (wire: WireMessage, mine: ReadonlySet<string>) => {
-    const text = wire.text ?? ""
+    const { text } = wordsOf(wire)
     if (new RegExp(`<@${me.user}(\\|[^>]*)?>|<!(here|channel|everyone)(\\|[^>]*)?>`).test(text)) return true
     return [...text.matchAll(/<!subteam\^([A-Z0-9]+)(\|[^>]*)?>/g)].some((found) => mine.has(found[1] ?? ""))
   }
@@ -470,7 +471,7 @@ export const slackAdapter = (options: SlackAdapterOptions): MessengerAdapter => 
     )
     const shown = fresh.filter(isShown)
     const theirs = shown.filter((wire) => wire.user !== me.user)
-    const mine = theirs.some((wire) => wire.text?.includes("<!subteam^")) ? await myGroups() : new Set<string>()
+    const mine = theirs.some((wire) => wordsOf(wire).text.includes("<!subteam^")) ? await myGroups() : new Set<string>()
     const forMe = (wire: WireMessage) => replied.has(wire.ts) || mentionsMe(wire, mine)
     const mentions = theirs.filter(forMe).length
     const newestForMe = shown.findIndex((wire) => wire.user !== me.user && forMe(wire))

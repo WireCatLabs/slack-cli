@@ -12,6 +12,7 @@ import type {
   Reactions,
 } from "@wirecat/cli-core"
 import * as v from "valibot"
+import { wordsOf } from "./words.js"
 
 /** `auth.test`'s answer (https://docs.slack.dev/reference/methods/auth.test/); a bot token's adds `bot_id`. */
 export const authTestAnswer = v.looseObject({
@@ -170,11 +171,9 @@ const message = v.looseObject({
   inviter: v.optional(v.string()),
   user_profile: v.optional(v.looseObject({ real_name: v.optional(v.string()), display_name: v.optional(v.string()) })),
   bot_profile: v.optional(v.looseObject({ name: v.optional(v.string()) })),
-  // Legacy attachments and Block Kit: an integration's message often has its words only there.
-  attachments: v.optional(v.array(v.looseObject({ fallback: v.optional(v.string()), text: v.optional(v.string()) }))),
-  blocks: v.optional(
-    v.array(v.looseObject({ type: v.string(), text: v.optional(v.looseObject({ text: v.optional(v.string()) })) })),
-  ),
+  // Legacy attachments and Block Kit, read by `wordsOf`: one of a new shape must not fail the whole page.
+  attachments: v.optional(v.unknown()),
+  blocks: v.optional(v.unknown()),
 })
 
 export type WireMessage = v.InferOutput<typeof message>
@@ -243,7 +242,7 @@ export const mentionsOf = (raw: string): string[] => [
 /** The people a message names, so their names can be looked up before it is mapped. */
 export const peopleIn = (wire: WireMessage): string[] => [
   ...(wire.user ? [wire.user] : []),
-  ...mentionsOf(wire.text ?? ""),
+  ...mentionsOf(wordsOf(wire).text),
 ]
 
 /**
@@ -284,17 +283,6 @@ const NO_MESSAGE = new Set(["reminder_add", "ekm_access_denied", "file_comment",
 
 /** What `messages list` shows: neither a service message nor one of the subtypes above. */
 export const isShown = (wire: WireMessage) => !isService(wire) && !NO_MESSAGE.has(wire.subtype ?? "")
-
-/** The words of a message whose `text` is empty: its attachments' fallback, else its blocks' text. */
-const wordsOf = (wire: WireMessage): string => {
-  if (wire.text) return wire.text
-  const fallback = (wire.attachments ?? []).map((one) => one.fallback || one.text || "").filter(Boolean)
-  if (fallback.length) return fallback.join("\n")
-  return (wire.blocks ?? [])
-    .map((one) => one.text?.text ?? "")
-    .filter(Boolean)
-    .join("\n")
-}
 
 const kindOfFile = (mime: string | undefined) => {
   if (mime?.startsWith("image/")) return "photo"
@@ -338,7 +326,7 @@ const reactionsOf = (wire: WireMessage, self: Self): Reactions | null => {
  * a person of another team (Slack Connect) keeps that team.
  */
 export const messageOf = (chatId: string, wire: WireMessage, self: Self, names: Names): Message => {
-  const raw = wordsOf(wire)
+  const { text: raw, unread, previews } = wordsOf(wire)
   const sender = wire.user ?? wire.bot_id ?? null
   const team = wire.user_team ?? wire.team
   const reply = wire.thread_ts !== undefined && wire.thread_ts !== wire.ts
@@ -351,6 +339,8 @@ export const messageOf = (chatId: string, wire: WireMessage, self: Self, names: 
     ...(wire.latest_reply ? { latest_reply: wire.latest_reply } : {}),
     ...(wire.bot_id ? { slack_bot_id: wire.bot_id } : {}),
     ...(bot ? { slack_bot: true } : {}),
+    ...(unread.length ? { slack_unread_blocks: unread } : {}),
+    ...(previews ? { slack_link_previews: previews } : {}),
     ...(team && self.team && team !== self.team ? { slack_team: team } : {}),
     ...(wire.reactions?.length
       ? { slack_reactions: wire.reactions.map((one) => ({ name: one.name, users: one.users })) }
