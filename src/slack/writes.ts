@@ -278,6 +278,8 @@ export const slackWrites = (options: SlackWritesOptions) => {
         const [message] = earlier ? await options.mapped(chatId, [earlier]) : []
         if (message) return { message, sendId: sending.sendId }
       }
+      // From here a second send with this id looks for the first, in this process as in a later one.
+      minted.delete(sending.sendId)
       if (sending.attachments?.length)
         return { message: await sendFiles(chatId, sending.attachments, { text, body, thread }), sendId: sending.sendId }
       const answer = await write(
