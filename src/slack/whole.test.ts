@@ -4,7 +4,7 @@ import { join } from "node:path"
 import { beforeEach, describe, expect, it } from "vitest"
 import { FAKE_TOKEN, type FakeMessage, type FakeWorkspace, fakeSlack } from "../testing/fake-slack.js"
 import { runCli } from "../testing/harness.js"
-import { ANNA, BORIS, daysAgo, GENERAL, ME, remembered, ts, workspace } from "../testing/workspace.js"
+import { ANNA, BORIS, daysAgo, GENERAL, ME, PUBLIC_UNJOINED, remembered, ts, workspace } from "../testing/workspace.js"
 
 type Fetch = ReturnType<typeof fakeSlack>["fetch"]
 
@@ -67,6 +67,34 @@ describe("what was not read is never called read", () => {
   it("**inbox says when a channel is too busy** to look for older threads", async () => {
     const { body } = await slk(threadBehind(1100), "inbox")
     expect(JSON.stringify(body.missing)).toContain("older threads of 1 busy channels")
+  })
+})
+
+describe("a chat Slack no longer lists", () => {
+  const left = async (service: { fetch: Fetch }) => {
+    expect((await slk(service, "chats", "list")).code).toBe(0)
+    return (await slk(service, "store", "clear", "--left", "--dry-run")).body.item
+  }
+
+  it("**an archived channel is not one the owner left**, and its messages stay", async () => {
+    const service = fakeSlack({}, FAKE_TOKEN, world([{ ts: ts(1), user: ANNA, text: "kept" }]))
+    await slk(service, "messages", "sync", "general")
+    const general = service.workspace.channels.find((one) => one.id === GENERAL)
+    if (general) general.archived = true
+    expect(await left(service)).toMatchObject({ chats: 0 })
+  })
+
+  it("**a public channel read without joining it** is not one the owner left", async () => {
+    const service = fakeSlack({}, FAKE_TOKEN, workspace())
+    expect((await slk(service, "messages", "sync", PUBLIC_UNJOINED)).code).toBe(0)
+    expect(await left(service)).toMatchObject({ chats: 0 })
+  })
+
+  it("a channel left with `chats leave` still is", async () => {
+    const service = fakeSlack({}, FAKE_TOKEN, world([{ ts: ts(1), user: ANNA, text: "gone" }]))
+    await slk(service, "messages", "sync", "general")
+    expect((await slk(service, "chats", "leave", "general", "--yes")).code).toBe(0)
+    expect(await left(service)).toMatchObject({ chats: 1 })
   })
 })
 

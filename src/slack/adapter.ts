@@ -166,16 +166,20 @@ export const slackAdapter = (options: SlackAdapterOptions): MessengerAdapter => 
     }
   }
 
+  /** Archived chats the owner is still in: no list shows them, and none of them is one the owner left. */
+  const archived: Conversation[] = []
+
   const listed = (): Promise<Conversation[]> => {
     conversations ??= (async () => {
       const found: Conversation[] = []
+      archived.length = 0
       for (let cursor: string | undefined; ; ) {
         const page = await slack(
           "users.conversations",
-          { types: "public_channel,private_channel,mpim,im", exclude_archived: true, limit: PAGE, cursor },
+          { types: "public_channel,private_channel,mpim,im", limit: PAGE, cursor },
           conversationsAnswer,
         )
-        append(found, page.channels)
+        for (const one of page.channels) (one.is_archived ? archived : found).push(one)
         cursor = nextCursor(page)
         if (!cursor) break
       }
@@ -647,7 +651,7 @@ export const slackAdapter = (options: SlackAdapterOptions): MessengerAdapter => 
     chats: async ({ limit, offset }) => {
       const all = (await listed()).map((one) => chatOf(one, names))
       const end = limit === undefined ? all.length : offset + limit
-      return { items: all.slice(offset, end), hasMore: all.length > end }
+      return { items: all.slice(offset, end), hasMore: all.length > end, omits: archived.map((one) => one.id) }
     },
     history: async (chat, { limit, before }) => {
       const chatId = await idOf(chat)

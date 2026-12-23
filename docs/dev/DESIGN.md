@@ -89,7 +89,8 @@ Set the messenger's `speechModels` to `parakeet-v3`.
   - `polls`, `stickers`, `bot`, `topics`, `calls`: Slack has no such thing for a user token.
 - **Last activity:** `users.conversations` gives no `latest`, so a listed chat's `lastMessageAt` is unknown and
   `messages sync --all` reads every chat it lists. Archived channels are left out of the list
-  (`exclude_archived`). No cheap source of last activity was found for a user token: `conversations.info` would cost a
+  and named in `omits`, so the store marks none of them, nor any chat the list lacks, as left: `store clear --left`
+  would delete their history. No cheap source of last activity was found for a user token: `conversations.info` would cost a
   call per chat at the profile's pace.
 - **Writes** (`src/slack/writes.ts`): `chat.postMessage`, `chat.update`, `chat.delete`, `reactions.add|remove`,
   `pins.add|remove`, `conversations.mark`, `conversations.open`, `chat.getPermalink`, `conversations.join|leave`, and

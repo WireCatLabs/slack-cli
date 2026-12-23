@@ -104,7 +104,8 @@ describe("chats", () => {
     const service = slackOf()
     const ran = await runCli(["personal", "chats", "list", "--json"], { service })
     expect(byId(items(ran), ARCHIVED)).toBeUndefined()
-    expect(service.calls.find((one) => one.method === "users.conversations")?.args.exclude_archived).toBe("true")
+    const after = await runCli(["personal", "messages", "list", "old-project", "--json"], { service })
+    expect(after.json()).toMatchObject({ error: { code: "not_found" } })
   })
 })
 
