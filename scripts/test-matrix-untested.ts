@@ -252,6 +252,10 @@ const SHARED_ROWS: string[][] = [
   ["search runs"],
   ["search runs", "--limit"],
   ["search runs", "--page"],
+  ["store clear", "--allow-dangerous"],
+  ["sends list", "--limit"],
+  ["sends list", "--page"],
+  ["sends list", "--all"],
 ]
 
 export const UNTESTED: { command: string; option?: string; reason: string }[] = [

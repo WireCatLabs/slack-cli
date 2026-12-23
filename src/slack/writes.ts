@@ -222,7 +222,13 @@ export const slackWrites = (options: SlackWritesOptions) => {
       }
       return undefined
     }
-    return Promise.race([search().catch(() => undefined), late])
+    return Promise.race([
+      search().catch(() => {
+        // The files are sent: a failed read only means the answer is built from what was sent.
+        return undefined
+      }),
+      late,
+    ])
   }
 
   const sendFiles = async (

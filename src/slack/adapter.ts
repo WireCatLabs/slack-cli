@@ -534,7 +534,10 @@ export const slackAdapter = (options: SlackAdapterOptions): MessengerAdapter => 
     oneMessage,
     mapped,
     held: (chatId, wire) => messageOf(chatId, wire, me, names),
-    learnFor: (wire) => learn(peopleIn(wire)).catch(() => {}),
+    learnFor: (wire) =>
+      learn(peopleIn(wire)).catch(() => {
+        // The message goes out either way; a person not looked up shows as an id.
+      }),
     conversationOf,
     forget: () => {
       conversations = undefined
