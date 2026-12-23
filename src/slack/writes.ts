@@ -19,6 +19,7 @@ import {
   conversationsAnswer,
   groupOf,
   historyAnswer,
+  isTs,
   type Names,
   nextCursor,
   USER_ID,
@@ -81,6 +82,7 @@ const tsAt = (ms: number) => (ms / 1000).toFixed(6)
 /** Slack's codes that mean a repeat finds the change already made (each from the method's page). */
 const ALREADY: Record<string, string> = {
   "reactions.add": "already_reacted",
+  "reactions.remove": "no_reaction",
   "pins.add": "already_pinned",
   "pins.remove": "no_pin",
   "chat.delete": "message_not_found",
@@ -107,6 +109,19 @@ export const slackWrites = (options: SlackWritesOptions) => {
         if (!isSlackError(error, ALREADY[method])) throw error
       },
     )
+
+  /** One write after another; a refusal part way says which were made, in `details` under `made`. */
+  const eachOf = async (all: readonly string[], one: (each: string) => Promise<void>, made: "deleted" | "removed") => {
+    for (const [at, each] of all.entries())
+      await one(each).catch((error: unknown) => {
+        if (at === 0 || !isCliError(error)) throw error
+        const done = all.slice(0, at)
+        throw new CliError(error.code, `${error.message}; ${made} before that: ${done.join(", ")}`, {
+          ...error.details,
+          [made]: done,
+        })
+      })
+  }
 
   const rootOf = async (chatId: string, ts: string) => {
     const wire = await options.oneMessage(chatId, ts)
@@ -225,7 +240,7 @@ export const slackWrites = (options: SlackWritesOptions) => {
     )
     const [first] = answer.files
     const wire = await sharedMessage(chatId, first?.id ?? "", thread, since)
-    if (wire) return options.held(chatId, wire)
+    if (wire) return { message: options.held(chatId, wire) }
     // Slack took the files and has not shown their message yet: the answer stands in, under the first file's id.
     const stand: WireMessage = {
       ts: tsAt(since),
@@ -235,7 +250,8 @@ export const slackWrites = (options: SlackWritesOptions) => {
       files: answer.files.map((one) => ({ id: one.id, name: one.title, title: one.title })),
     } as WireMessage
     const message = options.held(chatId, stand)
-    return { ...message, id: first?.id ?? message.id }
+    // Not saved: the file's id is no message's, and a sync would add the real message as a second one.
+    return { message: { ...message, id: first?.id ?? message.id }, messages: [] }
   }
 
   const textOf = (text: string, formatting: SendOptions["formatting"]) =>
@@ -299,7 +315,7 @@ export const slackWrites = (options: SlackWritesOptions) => {
       // From here a second send with this id looks for the first, in this process as in a later one.
       minted.delete(sending.sendId)
       if (sending.attachments?.length)
-        return { message: await sendFiles(chatId, sending.attachments, { text, body, thread }), sendId: sending.sendId }
+        return { ...(await sendFiles(chatId, sending.attachments, { text, body, thread })), sendId: sending.sendId }
       const answer = await write(
         "chat.postMessage",
         {
@@ -347,7 +363,16 @@ export const slackWrites = (options: SlackWritesOptions) => {
           `${SERVICE} deletes a message for everyone in the chat, never for you alone; add --for-everyone`,
           { sent: false },
         )
-      for (const ts of messageIds) await idempotent("chat.delete", { channel: chatId, ts })
+      const [other] = messageIds.filter((id) => !isTs(id))
+      // Slack's `message_not_found` for an id that names no message would read as deleted.
+      if (other !== undefined)
+        throw new CliError(
+          "validation_error",
+          `${other} is not a message id (1700000000.000100); a file send may answer the file's id when Slack shows the ` +
+            "message late: read the chat for the message's own",
+          { sent: false },
+        )
+      await eachOf(messageIds, (ts) => idempotent("chat.delete", { channel: chatId, ts }), "deleted")
     },
 
     pin: (chatId: string, messageId: string) => idempotent("pins.add", { channel: chatId, timestamp: messageId }),
@@ -371,8 +396,11 @@ export const slackWrites = (options: SlackWritesOptions) => {
       const wire = await options.oneMessage(chatId, messageId)
       if (!wire) throw new CliError("not_found", `no message ${messageId} in this chat`)
       const mine = (wire.reactions ?? []).filter((one) => one.users.includes(options.self))
-      for (const one of mine)
-        await write("reactions.remove", { channel: chatId, timestamp: messageId, name: one.name }, ok)
+      await eachOf(
+        mine.map((one) => one.name),
+        (name) => idempotent("reactions.remove", { channel: chatId, timestamp: messageId, name }),
+        "removed",
+      )
     },
 
     markRead: async (chatId: string, until?: string) => {
