@@ -178,6 +178,59 @@ describe("messages send", () => {
   })
 })
 
+/** Slack takes one write; every call after it is refused, or never answered. */
+const lostAfterWrite = (service: Fake, how: "refused" | "silent") => ({
+  fetch: async (input: string | URL | Request, init?: RequestInit) => {
+    if (service.writes.length === 0) return service.fetch(input, init)
+    if (how === "silent") return new Promise<Response>(() => {})
+    return Response.json({ ok: false, error: "ratelimited" })
+  },
+})
+
+const WRITES: Record<string, () => string[]> = {
+  "messages send": () => ["messages", "send", "general", "Once"],
+  "messages send --reply-to": () => ["messages", "send", "general", "Once", "--reply-to", ts(31)],
+  "messages send --file": () => {
+    const file = join(mkdtempSync(join(tmpdir(), "slack-upload-")), "notes.txt")
+    writeFileSync(file, "the notes\n")
+    return ["messages", "send", "general", "Once", "--file", file]
+  },
+  "messages edit": () => ["messages", "edit", "general", ts(20), "Once"],
+  "messages delete": () => ["messages", "delete", "general", ts(20), "--for-everyone", "--yes"],
+  "messages pin": () => ["messages", "pin", "general", ts(30)],
+  "reactions add": () => ["reactions", "add", "general", ts(10), "tada"],
+  "reactions remove": () => ["reactions", "remove", "general", ts(40)],
+  "chats mark-read": () => ["chats", "mark-read", "general"],
+  "chats join": () => ["chats", "join", "#elsewhere", "--yes"],
+  "chats leave": () => ["chats", "leave", "general", "--yes"],
+}
+
+describe("a write Slack made is never answered as failed", () => {
+  for (const how of ["refused", "silent"] as const)
+    it.each(Object.keys(WRITES))(`**%s** when every call after it is ${how}`, async (name) => {
+      const service = slackOf()
+      const ran = await slackCli(lostAfterWrite(service, how), ...(WRITES[name]?.() ?? []))
+      expect(ran.code, ran.err).toBe(0)
+      expect(service.writes).toHaveLength(1)
+      if (name.startsWith("messages send")) {
+        expect(ran.json().item).toMatchObject({ message: { text: "Once", sender_is_me: true } })
+        const sends = await slackCli(service, "sends", "list")
+        expect((sends.json().items as { outcome: string }[]).map((one) => one.outcome)).toEqual(["sent"])
+      }
+    })
+
+  it("**keeps an edited message's reactions, files and thread** in the answer and the copy", async () => {
+    const world = workspace()
+    const own = world.messages[GENERAL]?.find((one) => one.ts === ts(20)) as FakeMessage
+    own.reactions = [{ name: "eyes", users: [ANNA], count: 1 }]
+    own.blocks = [{ type: "section", text: { type: "mrkdwn", text: "Thanks, reading it" } }]
+    const service = slackOf(world)
+    await slackCli(service, "messages", "edit", "general", ts(20), "Read it")
+    const held = await slackCli(service, "--offline", "messages", "show", GENERAL, ts(20))
+    expect(held.json().item).toMatchObject({ text: "Read it", reactions: { total: 1 } })
+  })
+})
+
 describe("a repeat of a send whose outcome was unknown", () => {
   it("**finds the copy Slack kept** and does not post a second", async () => {
     const service = slackOf()

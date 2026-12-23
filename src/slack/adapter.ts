@@ -510,6 +510,8 @@ export const slackAdapter = (options: SlackAdapterOptions): MessengerAdapter => 
     ...(options.alsoToChannel ? { alsoToChannel: true } : {}),
     oneMessage,
     mapped,
+    held: (chatId, wire) => messageOf(chatId, wire, me, names),
+    learnFor: (wire) => learn(peopleIn(wire)).catch(() => {}),
     conversationOf,
     forget: () => {
       conversations = undefined
