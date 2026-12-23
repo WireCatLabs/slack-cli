@@ -1919,7 +1919,7 @@ the store file: where it is, its size, its schema against the one this tool spea
 slk store info
 ```
 
-**Returns:** store info — path, exists, schema, opens, error, bytes, journal_mode, pages, and 12 more; every field: slk commands info store info
+**Returns:** store info — path, exists, schema, opens, error, bytes, journal_mode, pages, and 13 more; every field: slk commands info store info
 
 **Example:** `slk personal store info`
 
@@ -1988,6 +1988,25 @@ slk store backup <file> [options]
 **Returns:** store backup — path, from, bytes, schema, rows, encrypted; every field: slk commands info store backup
 
 **Example:** `slk personal store backup ./backup.db`
+
+### `slk store compact`
+
+copy the store into a new file without its free pages, with each table's pages together, check the copy and put it in place; needs about the store's used size free beside it, and nothing else may have the store open. Faster cold searches and a smaller file; loses nothing
+
+**Changes something on this computer only.**
+
+```sh
+slk store compact [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--dry-run` | say how much it would give back and whether it fits, and change nothing. |
+| `--keep-copy` | keep the store as it was beside the new one, as <store>.pre-compact. |
+
+**Returns:** store compact — path, exists, dry_run, bytes, page_size, pages, free_pages, free_percent, and 17 more; every field: slk commands info store compact
+
+**Example:** `slk personal store compact --dry-run`
 
 ### `slk store restore`
 
@@ -3952,8 +3971,9 @@ slk search all <query> [options]
 | `--timezone <zone>` | the IANA timezone for calendar date boundaries. |
 | `--backend <archive\|server\|both>` | where to search: the local archive, the messenger's server (default: both; message discovery uses archive only), or both. |
 | `--server-time <duration>` | stop waiting for the server after this long (default: 5s). |
+| `--no-rerank` | keep the messages in the order words and meaning found them: no reranker model reads the first 50 (search_reranker: off in the config file turns it off for good). |
 
-**Returns:** hit — kind, ref, provider, account, title, timestamp, excerpt, url, and 26 more; every field: slk commands info search all
+**Returns:** hit — kind, ref, provider, account, title, timestamp, excerpt, url, and 29 more; every field: slk commands info search all
 
 **Example:** `slk personal search all draft`
 
@@ -4019,7 +4039,7 @@ slk search notes <query> [options]
 | `--exact` | words as written only; meaning is not searched. |
 | `--timezone <zone>` | the IANA timezone for calendar date boundaries. |
 
-**Returns:** note hit — ref, source, folder_id, path, title, updated_at, kind, provider, and 7 more; every field: slk commands info search notes
+**Returns:** note hit — ref, source, folder_id, path, title, updated_at, kind, provider, and 9 more; every field: slk commands info search notes
 
 **Example:** `slk personal search notes draft --limit 10`
 
@@ -7253,7 +7273,7 @@ slk config set <setting> <value> [options]
 
 | Argument | | What it is |
 |---|---|---|
-| `setting` | required | one of: limit, timeout_ms, color, sender_colors, record, record_input, keep_runs_for_days, keep_successful_runs_for_days, keep_store_runs_for_days, runs_size_limit_mb, permissions, sends_per_hour, requests_per_minute, transcribe_with, speech_model, search_catch_up, history_dialog_days, history_group_days, history_group_members_max, history_muted, picture_search, search_reranker, embedding_provider, embedding_model, embedding_base_url, embedding_dims, models, thread_window_days, inbox_channels, inbox_all_channels, read_other_bots, update_check, skill_hint, thread_window_days, writes, writes.all, search_stemmers.cyrillic, search_stemmers.latin, owner_languages, phone_countries, task_categories.<name>, task_agent_close, task_agent_close_min, task_first_pass_per_chat, long_command_timeout, vector_backend, account_groups.<name>, crm.<provider>:<account>.links, crm.<provider>:<account>.company-types, crm.<provider>:<account>.scope, crm.<provider>:<account>.unassigned, crm.<provider>:<account>.self, crm.<provider>:<account>.stage-tasks, crm.<provider>:<account>.activities, crm.<provider>:<account>.owner-link, crm.<provider>:<account>.files.max_files, crm.<provider>:<account>.files.max_file_mb, crm.<provider>:<account>.files.max_run_mb, crm.<provider>:<account>.files.run_minutes, crm.<provider>:<account>.files.days, crm.<provider>:<account>.files.max_total_mb. |
+| `setting` | required | one of: limit, timeout_ms, color, sender_colors, record, record_input, keep_runs_for_days, keep_successful_runs_for_days, keep_store_runs_for_days, runs_size_limit_mb, permissions, sends_per_hour, requests_per_minute, transcribe_with, speech_model, search_catch_up, history_dialog_days, history_group_days, history_group_members_max, history_muted, picture_search, search_reranker, embedding_provider, embedding_model, embedding_base_url, embedding_dims, models, thread_window_days, inbox_channels, inbox_all_channels, read_other_bots, update_check, skill_hint, thread_window_days, writes, writes.all, search_stemmers.cyrillic, search_stemmers.latin, owner_languages, phone_countries, task_categories.<name>, task_agent_close, task_agent_close_min, task_first_pass_per_chat, long_command_timeout, vector_backend, store_compact, account_groups.<name>, crm.<provider>:<account>.links, crm.<provider>:<account>.company-types, crm.<provider>:<account>.scope, crm.<provider>:<account>.unassigned, crm.<provider>:<account>.self, crm.<provider>:<account>.stage-tasks, crm.<provider>:<account>.activities, crm.<provider>:<account>.owner-link, crm.<provider>:<account>.files.max_files, crm.<provider>:<account>.files.max_file_mb, crm.<provider>:<account>.files.max_run_mb, crm.<provider>:<account>.files.run_minutes, crm.<provider>:<account>.files.days, crm.<provider>:<account>.files.max_total_mb. |
 | `value` | required | a number, true or false; for a group tg:work,max:Alice,email:me@x. |
 
 | Option | What it does |
@@ -7276,7 +7296,7 @@ slk config unset <setting> [options]
 
 | Argument | | What it is |
 |---|---|---|
-| `setting` | required | one of: limit, timeout_ms, color, sender_colors, record, record_input, keep_runs_for_days, keep_successful_runs_for_days, keep_store_runs_for_days, runs_size_limit_mb, permissions, sends_per_hour, requests_per_minute, transcribe_with, speech_model, search_catch_up, history_dialog_days, history_group_days, history_group_members_max, history_muted, picture_search, search_reranker, embedding_provider, embedding_model, embedding_base_url, embedding_dims, models, thread_window_days, inbox_channels, inbox_all_channels, read_other_bots, update_check, skill_hint, thread_window_days, writes, writes.all, search_stemmers.cyrillic, search_stemmers.latin, owner_languages, phone_countries, task_categories.<name>, task_agent_close, task_agent_close_min, task_first_pass_per_chat, long_command_timeout, vector_backend, account_groups.<name>, crm.<provider>:<account>.links, crm.<provider>:<account>.company-types, crm.<provider>:<account>.scope, crm.<provider>:<account>.unassigned, crm.<provider>:<account>.self, crm.<provider>:<account>.stage-tasks, crm.<provider>:<account>.activities, crm.<provider>:<account>.owner-link, crm.<provider>:<account>.files.max_files, crm.<provider>:<account>.files.max_file_mb, crm.<provider>:<account>.files.max_run_mb, crm.<provider>:<account>.files.run_minutes, crm.<provider>:<account>.files.days, crm.<provider>:<account>.files.max_total_mb. |
+| `setting` | required | one of: limit, timeout_ms, color, sender_colors, record, record_input, keep_runs_for_days, keep_successful_runs_for_days, keep_store_runs_for_days, runs_size_limit_mb, permissions, sends_per_hour, requests_per_minute, transcribe_with, speech_model, search_catch_up, history_dialog_days, history_group_days, history_group_members_max, history_muted, picture_search, search_reranker, embedding_provider, embedding_model, embedding_base_url, embedding_dims, models, thread_window_days, inbox_channels, inbox_all_channels, read_other_bots, update_check, skill_hint, thread_window_days, writes, writes.all, search_stemmers.cyrillic, search_stemmers.latin, owner_languages, phone_countries, task_categories.<name>, task_agent_close, task_agent_close_min, task_first_pass_per_chat, long_command_timeout, vector_backend, store_compact, account_groups.<name>, crm.<provider>:<account>.links, crm.<provider>:<account>.company-types, crm.<provider>:<account>.scope, crm.<provider>:<account>.unassigned, crm.<provider>:<account>.self, crm.<provider>:<account>.stage-tasks, crm.<provider>:<account>.activities, crm.<provider>:<account>.owner-link, crm.<provider>:<account>.files.max_files, crm.<provider>:<account>.files.max_file_mb, crm.<provider>:<account>.files.max_run_mb, crm.<provider>:<account>.files.run_minutes, crm.<provider>:<account>.files.days, crm.<provider>:<account>.files.max_total_mb. |
 
 | Option | What it does |
 |---|---|

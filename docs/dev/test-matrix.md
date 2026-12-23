@@ -7,7 +7,7 @@ ran it · ⛔ not tested offline, with the reason and where it is checked instea
 Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 [TESTING.md](TESTING.md) for how, and for the states and failures that cut across commands.
 
-**388 ✅ · 938 ⛔ · 0 ❌** — 405 commands, 921 options.
+**395 ✅ · 935 ⛔ · 0 ❌** — 406 commands, 924 options.
 
 | Command | Option | | Note |
 |---|---|---|---|
@@ -41,7 +41,7 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `account remove` | `--delete-data` | ⛔ | cli-core's shared messenger command or option, mounted unchanged and tested in cli-core; slack adds nothing to it beyond the adapter reads src/messenger.test.ts drives |
 | `account remove` | `--dry-run` | ⛔ | cli-core's shared messenger command or option, mounted unchanged and tested in cli-core; slack adds nothing to it beyond the adapter reads src/messenger.test.ts drives |
 | `chats list` |  | ✅ |  |
-| `chats list` | `--limit` | ⛔ | cli-core's shared messenger command or option, mounted unchanged and tested in cli-core; slack adds nothing to it beyond the adapter reads src/messenger.test.ts drives |
+| `chats list` | `--limit` | ✅ |  |
 | `chats list` | `--page` | ⛔ | cli-core's shared messenger command or option, mounted unchanged and tested in cli-core; slack adds nothing to it beyond the adapter reads src/messenger.test.ts drives |
 | `chats list` | `--all` | ⛔ | cli-core's shared messenger command or option, mounted unchanged and tested in cli-core; slack adds nothing to it beyond the adapter reads src/messenger.test.ts drives |
 | `chats events` |  | ✅ |  |
@@ -110,7 +110,7 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `chats moderate` | `--allow-dangerous` | ⛔ | something a Slack user token has no way to do (folders, sessions, join requests, moderation, forwarding, transcripts, comments, contact lists), so the adapter has no method for it and cli-core refuses it, before connecting where SLACK.lacks or SLACK.never names it; cli-core's lacks test holds each refusal, and src/run-scope.test.ts lists them |
 | `chats moderate` | `--max-actions` | ⛔ | something a Slack user token has no way to do (folders, sessions, join requests, moderation, forwarding, transcripts, comments, contact lists), so the adapter has no method for it and cli-core refuses it, before connecting where SLACK.lacks or SLACK.never names it; cli-core's lacks test holds each refusal, and src/run-scope.test.ts lists them |
 | `contacts list` |  | ✅ |  |
-| `contacts list` | `--limit` | ⛔ | cli-core's shared messenger command or option, mounted unchanged and tested in cli-core; slack adds nothing to it beyond the adapter reads src/messenger.test.ts drives |
+| `contacts list` | `--limit` | ✅ |  |
 | `contacts list` | `--page` | ⛔ | cli-core's shared messenger command or option, mounted unchanged and tested in cli-core; slack adds nothing to it beyond the adapter reads src/messenger.test.ts drives |
 | `contacts list` | `--all` | ⛔ | cli-core's shared messenger command or option, mounted unchanged and tested in cli-core; slack adds nothing to it beyond the adapter reads src/messenger.test.ts drives |
 | `contacts list` | `--order` | ⛔ | cli-core's shared messenger command or option, mounted unchanged and tested in cli-core; slack adds nothing to it beyond the adapter reads src/messenger.test.ts drives |
@@ -218,7 +218,7 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `messages sync` | `--catch-up-chunks` | ⛔ | cli-core's shared messenger command or option, mounted unchanged and tested in cli-core; slack adds nothing to it beyond the adapter reads src/messenger.test.ts drives |
 | `messages sync` | `--catch-up-messages` | ⛔ | cli-core's shared messenger command or option, mounted unchanged and tested in cli-core; slack adds nothing to it beyond the adapter reads src/messenger.test.ts drives |
 | `messages sync` | `--catch-up-time` | ⛔ | cli-core's shared messenger command or option, mounted unchanged and tested in cli-core; slack adds nothing to it beyond the adapter reads src/messenger.test.ts drives |
-| `messages sync` | `--full-history` | ⛔ | cli-core's shared messenger command or option, mounted unchanged and tested in cli-core; slack adds nothing to it beyond the adapter reads src/messenger.test.ts drives |
+| `messages sync` | `--full-history` | ✅ |  |
 | `messages sync` | `--with-muted` | ⛔ | cli-core's shared messenger command or option, mounted unchanged and tested in cli-core; slack adds nothing to it beyond the adapter reads src/messenger.test.ts drives |
 | `messages sync` | `--background` | ⛔ | cli-core's shared messenger command or option, mounted unchanged and tested in cli-core; slack adds nothing to it beyond the adapter reads src/messenger.test.ts drives |
 | `messages sync` | `--dry-run` | ⛔ | cli-core's shared messenger command or option, mounted unchanged and tested in cli-core; slack adds nothing to it beyond the adapter reads src/messenger.test.ts drives |
@@ -281,10 +281,10 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `store export` | `--include` | ⛔ | cli-core's shared group over the local store, mounted unchanged; tested in cli-core src/cli/messenger/store-maintenance.test.ts, gaps.test.ts and store-mode.test.ts |
 | `store export` | `--all` | ⛔ | cli-core's shared group over the local store, mounted unchanged; tested in cli-core src/cli/messenger/store-maintenance.test.ts, gaps.test.ts and store-mode.test.ts |
 | `store export` | `--encrypt` | ⛔ | cli-core's shared group over the local store, mounted unchanged; tested in cli-core src/cli/messenger/store-maintenance.test.ts, gaps.test.ts and store-mode.test.ts |
-| `store clear` |  | ⛔ | cli-core's shared group over the local store, mounted unchanged; tested in cli-core src/cli/messenger/store-maintenance.test.ts, gaps.test.ts and store-mode.test.ts |
-| `store clear` | `--left` | ⛔ | cli-core's shared group over the local store, mounted unchanged; tested in cli-core src/cli/messenger/store-maintenance.test.ts, gaps.test.ts and store-mode.test.ts |
-| `store clear` | `--allow-dangerous` | ⛔ | cli-core's shared group over the local store, mounted unchanged; tested in cli-core src/cli/messenger/store-maintenance.test.ts, gaps.test.ts and store-mode.test.ts |
-| `store clear` | `--dry-run` | ⛔ | cli-core's shared group over the local store, mounted unchanged; tested in cli-core src/cli/messenger/store-maintenance.test.ts, gaps.test.ts and store-mode.test.ts |
+| `store clear` |  | ✅ |  |
+| `store clear` | `--left` | ✅ |  |
+| `store clear` | `--allow-dangerous` | ⛔ | cli-core's shared messenger command or option, mounted unchanged and tested in cli-core; slack adds nothing to it beyond the adapter reads src/messenger.test.ts drives |
+| `store clear` | `--dry-run` | ✅ |  |
 | `store import` |  | ⛔ | cli-core's shared group over the local store, mounted unchanged; tested in cli-core src/cli/messenger/store-maintenance.test.ts, gaps.test.ts and store-mode.test.ts |
 | `store info` |  | ⛔ | cli-core's shared group over the local store, mounted unchanged; tested in cli-core src/cli/messenger/store-maintenance.test.ts, gaps.test.ts and store-mode.test.ts |
 | `store check` |  | ⛔ | cli-core's shared group over the local store, mounted unchanged; tested in cli-core src/cli/messenger/store-maintenance.test.ts, gaps.test.ts and store-mode.test.ts |
@@ -293,6 +293,9 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `store rebuild` |  | ⛔ | cli-core's shared group over the local store, mounted unchanged; tested in cli-core src/cli/messenger/store-maintenance.test.ts, gaps.test.ts and store-mode.test.ts |
 | `store backup` |  | ⛔ | cli-core's shared group over the local store, mounted unchanged; tested in cli-core src/cli/messenger/store-maintenance.test.ts, gaps.test.ts and store-mode.test.ts |
 | `store backup` | `--encrypt` | ⛔ | cli-core's shared group over the local store, mounted unchanged; tested in cli-core src/cli/messenger/store-maintenance.test.ts, gaps.test.ts and store-mode.test.ts |
+| `store compact` |  | ⛔ | cli-core's shared group over the local store, mounted unchanged; tested in cli-core src/cli/messenger/store-maintenance.test.ts, gaps.test.ts and store-mode.test.ts |
+| `store compact` | `--dry-run` | ⛔ | cli-core's shared group over the local store, mounted unchanged; tested in cli-core src/cli/messenger/store-maintenance.test.ts, gaps.test.ts and store-mode.test.ts |
+| `store compact` | `--keep-copy` | ⛔ | cli-core's shared group over the local store, mounted unchanged; tested in cli-core src/cli/messenger/store-maintenance.test.ts, gaps.test.ts and store-mode.test.ts |
 | `store restore` |  | ⛔ | cli-core's shared group over the local store, mounted unchanged; tested in cli-core src/cli/messenger/store-maintenance.test.ts, gaps.test.ts and store-mode.test.ts |
 | `store decrypt` |  | ⛔ | cli-core's shared group over the local store, mounted unchanged; tested in cli-core src/cli/messenger/store-maintenance.test.ts, gaps.test.ts and store-mode.test.ts |
 | `store decrypt` | `--output` | ⛔ | cli-core's shared group over the local store, mounted unchanged; tested in cli-core src/cli/messenger/store-maintenance.test.ts, gaps.test.ts and store-mode.test.ts |
@@ -650,6 +653,7 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `search all` | `--timezone` | ⛔ | cli-core's shared messenger command or option, mounted unchanged and tested in cli-core; slack adds nothing to it beyond the adapter reads src/messenger.test.ts drives |
 | `search all` | `--backend` | ⛔ | cli-core's shared messenger command or option, mounted unchanged and tested in cli-core; slack adds nothing to it beyond the adapter reads src/messenger.test.ts drives |
 | `search all` | `--server-time` | ⛔ | cli-core's shared messenger command or option, mounted unchanged and tested in cli-core; slack adds nothing to it beyond the adapter reads src/messenger.test.ts drives |
+| `search all` | `--no-rerank` | ⛔ | cli-core's shared messenger command or option, mounted unchanged and tested in cli-core; slack adds nothing to it beyond the adapter reads src/messenger.test.ts drives |
 | `search messages` |  | ✅ |  |
 | `search messages` | `--sync-first` | ⛔ | cli-core's shared messenger command or option, mounted unchanged and tested in cli-core; slack adds nothing to it beyond the adapter reads src/messenger.test.ts drives |
 | `search messages` | `--max-chats` | ⛔ | cli-core's shared messenger command or option, mounted unchanged and tested in cli-core; slack adds nothing to it beyond the adapter reads src/messenger.test.ts drives |
@@ -723,10 +727,10 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `recipients add` |  | ⛔ | cli-core's shared group over the local store, mounted unchanged; tested in cli-core src/cli/messenger/messenger.test.ts («recipients») |
 | `recipients remove` |  | ⛔ | cli-core's shared group over the local store, mounted unchanged; tested in cli-core src/cli/messenger/messenger.test.ts («recipients») |
 | `recipients clear` |  | ⛔ | cli-core's shared group over the local store, mounted unchanged; tested in cli-core src/cli/messenger/messenger.test.ts («recipients») |
-| `sends list` |  | ⛔ | cli-core's shared group over the local store, mounted unchanged; tested in cli-core src/cli/messenger/messenger.test.ts and src/sends/journal.test.ts |
-| `sends list` | `--limit` | ⛔ | cli-core's shared group over the local store, mounted unchanged; tested in cli-core src/cli/messenger/messenger.test.ts and src/sends/journal.test.ts |
-| `sends list` | `--page` | ⛔ | cli-core's shared group over the local store, mounted unchanged; tested in cli-core src/cli/messenger/messenger.test.ts and src/sends/journal.test.ts |
-| `sends list` | `--all` | ⛔ | cli-core's shared group over the local store, mounted unchanged; tested in cli-core src/cli/messenger/messenger.test.ts and src/sends/journal.test.ts |
+| `sends list` |  | ✅ |  |
+| `sends list` | `--limit` | ⛔ | cli-core's shared messenger command or option, mounted unchanged and tested in cli-core; slack adds nothing to it beyond the adapter reads src/messenger.test.ts drives |
+| `sends list` | `--page` | ⛔ | cli-core's shared messenger command or option, mounted unchanged and tested in cli-core; slack adds nothing to it beyond the adapter reads src/messenger.test.ts drives |
+| `sends list` | `--all` | ⛔ | cli-core's shared messenger command or option, mounted unchanged and tested in cli-core; slack adds nothing to it beyond the adapter reads src/messenger.test.ts drives |
 | `api list` |  | ✅ |  |
 | `api show` |  | ✅ |  |
 | `api admin apps-approve` |  | ✅ |  |

@@ -48,6 +48,7 @@ import {
 } from "./map.js"
 import { serverSearch } from "./search.js"
 import { append, later, threadRefresh } from "./threads.js"
+import { wordsOf } from "./words.js"
 import { slackWrites } from "./writes.js"
 
 /** Slack's own cap on `conversations.history` (https://docs.slack.dev/reference/methods/conversations.history/). */
@@ -86,6 +87,9 @@ const UNREAD_MOST = 100
 /** How many unknown people are asked by users.info one by one before the directory is read instead. */
 const FEW = 3
 
+/** A cursor list takes "under 1000" a page: the directory of a large workspace in few calls, at 20 a minute. */
+const DIRECTORY_PAGE = 999
+
 const quietlyMissing = (error: unknown) => {
   if (isCliError(error) && error.details.slack_error === "user_not_found") return undefined
   throw error
@@ -117,21 +121,34 @@ export const slackAdapter = (options: SlackAdapterOptions): MessengerAdapter => 
     return known((await slack("users.info", { user: id }, userAnswer)).user)
   }
 
-  let directory: Promise<unknown> | undefined
+  let directoryCursor: string | undefined
+  let directoryDone = false
+  let directory: Promise<void> = Promise.resolve()
+
+  /** Reads the directory on from where this run stopped, only as far as it takes. */
+  const readDirectory = (enough: () => boolean) => {
+    const reading = async () => {
+      while (!directoryDone && !enough()) {
+        const page = await slack("users.list", { limit: DIRECTORY_PAGE, cursor: directoryCursor }, usersAnswer)
+        for (const one of page.members) known(one)
+        directoryCursor = nextCursor(page)
+        directoryDone = directoryCursor === undefined
+      }
+    }
+    directory = directory.then(reading, reading)
+    return directory
+  }
 
   /**
-   * Names for the people a read names. A few are asked one by one; more than that, and the whole directory is read
-   * once for the run, as one users.info each would cost a call of the profile's pace. A person Slack does not know
+   * Names for the people a read names. A few are asked one by one; more than that, and the directory is read until
+   * only a few are left, as one users.info each would cost a call of the profile's pace. A person Slack does not know
    * keeps the id in place of a name; any other refusal, a rate limit among them, is the read's.
    */
   const learn = async (ids: Iterable<string>) => {
     const unknown = () => [...new Set(ids)].filter((id) => USER_ID.test(id) && !people.has(id))
-    if (unknown().length > FEW) {
-      directory ??= everyone()
-      await directory
-    }
+    if (unknown().length > FEW) await readDirectory(() => unknown().length <= FEW)
     const left = unknown()
-    if (directory && left.length > FEW) return
+    if (left.length > FEW) return
     for (const id of left) await person(id).catch(quietlyMissing)
   }
   const knownMember = (id: string) => {
@@ -142,23 +159,27 @@ export const slackAdapter = (options: SlackAdapterOptions): MessengerAdapter => 
   const everyone = async (): Promise<User[]> => {
     const found: User[] = []
     for (let cursor: string | undefined; ; ) {
-      const page = await slack("users.list", { limit: PAGE, cursor }, usersAnswer)
+      const page = await slack("users.list", { limit: DIRECTORY_PAGE, cursor }, usersAnswer)
       append(found, page.members.map(known))
       cursor = nextCursor(page)
       if (!cursor) return found
     }
   }
 
+  /** Archived chats the owner is still in: no list shows them, and none of them is one the owner left. */
+  const archived: Conversation[] = []
+
   const listed = (): Promise<Conversation[]> => {
     conversations ??= (async () => {
       const found: Conversation[] = []
+      archived.length = 0
       for (let cursor: string | undefined; ; ) {
         const page = await slack(
           "users.conversations",
-          { types: "public_channel,private_channel,mpim,im", exclude_archived: true, limit: PAGE, cursor },
+          { types: "public_channel,private_channel,mpim,im", limit: PAGE, cursor },
           conversationsAnswer,
         )
-        append(found, page.channels)
+        for (const one of page.channels) (one.is_archived ? archived : found).push(one)
         cursor = nextCursor(page)
         if (!cursor) break
       }
@@ -206,22 +227,24 @@ export const slackAdapter = (options: SlackAdapterOptions): MessengerAdapter => 
     slack("conversations.replies", { channel: chatId, ts, ...args }, historyAnswer)
 
   /**
-   * Newest first, as Slack answers, service messages left out; pages on by cursor while they leave it short. A
-   * tombstone stays, since a sync finds a deleted root's replies through it (`threadRootsIn`); `mapped` leaves it out
-   * of the page.
+   * Newest first, as Slack answers, service messages left out; pages on by cursor until `limit` messages are shown
+   * or the chat ends, since an empty page reads as the chat's start. A tombstone stays, since a sync finds a deleted
+   * root's replies through it (`threadRootsIn`); `mapped` leaves it out of the page, so it does not count here.
    */
   const newestFirst = async (chatId: string, limit: number, args: SlackArgs) => {
     const kept: WireMessage[] = []
     let answer: HistoryAnswer
     let cursor: string | undefined
+    let shown = 0
     do {
-      answer = await historyCall(chatId, { limit: Math.min(limit - kept.length, HISTORY_MOST), ...args, cursor })
+      answer = await historyCall(chatId, { limit: Math.min(limit - shown, HISTORY_MOST), ...args, cursor })
+      shown += answer.messages.filter(isShown).length
       append(
         kept,
         answer.messages.filter((one) => !isService(one)),
       )
       cursor = nextCursor(answer)
-    } while (kept.length < limit && answer.has_more === true && cursor)
+    } while (shown < limit && answer.has_more === true && cursor)
     return { wires: kept, hasMore: answer.has_more === true }
   }
 
@@ -413,7 +436,7 @@ export const slackAdapter = (options: SlackAdapterOptions): MessengerAdapter => 
   // The owner by id, with or without a name after it, @here, @channel, @everyone, and a group the owner is in, as
   // Slack writes them (https://docs.slack.dev/messaging/formatting-message-text/#mentioning-users).
   const mentionsMe = (wire: WireMessage, mine: ReadonlySet<string>) => {
-    const text = wire.text ?? ""
+    const { text } = wordsOf(wire)
     if (new RegExp(`<@${me.user}(\\|[^>]*)?>|<!(here|channel|everyone)(\\|[^>]*)?>`).test(text)) return true
     return [...text.matchAll(/<!subteam\^([A-Z0-9]+)(\|[^>]*)?>/g)].some((found) => mine.has(found[1] ?? ""))
   }
@@ -433,6 +456,8 @@ export const slackAdapter = (options: SlackAdapterOptions): MessengerAdapter => 
 
   /** Threads with new replies that inbox had no time left to read, this run. */
   let threadsLeft = 0
+  /** Channels with more messages in the thread window than one page holds: an older root's replies were not looked for. */
+  let rootsUnseen = 0
 
   /**
    * Other people's messages after last_read, and the replies after it in the threads the owner follows: Slack gives a
@@ -448,8 +473,9 @@ export const slackAdapter = (options: SlackAdapterOptions): MessengerAdapter => 
     const read = Number(channel.last_read ?? 0) > 0 ? channel.last_read : undefined
     const windowStart = tsOf(now() - options.threadWindowDays * DAY)
     const oldest = read === undefined ? undefined : later(read, windowStart) ? windowStart : read
-    const page = await historyCall(one.id, { ...(oldest ? { oldest } : {}), limit: UNREAD_MOST })
-    const unread = page.messages.filter((wire) => read === undefined || later(wire.ts, read))
+    const page = await historyCall(one.id, { ...(oldest ? { oldest } : {}), limit: HISTORY_MOST })
+    if (page.has_more) rootsUnseen++
+    const unread = page.messages.filter((wire) => read === undefined || later(wire.ts, read)).slice(0, UNREAD_MOST)
     const listed = new Set(unread.map((wire) => wire.ts))
     const replies: WireMessage[] = []
     for (const root of page.messages.filter((wire) => unreadThread(wire) && later(wire.ts, windowStart))) {
@@ -464,13 +490,10 @@ export const slackAdapter = (options: SlackAdapterOptions): MessengerAdapter => 
     const fresh = [...unread, ...replies.filter((wire) => !listed.has(wire.ts))].sort((first, second) =>
       byTs({ id: second.ts }, { id: first.ts }),
     )
-    unreadPages.set(
-      one.id,
-      fresh.filter((wire) => !isService(wire)),
-    )
+    unreadPages.set(one.id, fresh.filter(isShown))
     const shown = fresh.filter(isShown)
     const theirs = shown.filter((wire) => wire.user !== me.user)
-    const mine = theirs.some((wire) => wire.text?.includes("<!subteam^")) ? await myGroups() : new Set<string>()
+    const mine = theirs.some((wire) => wordsOf(wire).text.includes("<!subteam^")) ? await myGroups() : new Set<string>()
     const forMe = (wire: WireMessage) => replied.has(wire.ts) || mentionsMe(wire, mine)
     const mentions = theirs.filter(forMe).length
     const newestForMe = shown.findIndex((wire) => wire.user !== me.user && forMe(wire))
@@ -510,6 +533,11 @@ export const slackAdapter = (options: SlackAdapterOptions): MessengerAdapter => 
     ...(options.alsoToChannel ? { alsoToChannel: true } : {}),
     oneMessage,
     mapped,
+    held: (chatId, wire) => messageOf(chatId, wire, me, names),
+    learnFor: (wire) =>
+      learn(peopleIn(wire)).catch(() => {
+        // The message goes out either way; a person not looked up shows as an id.
+      }),
     conversationOf,
     forget: () => {
       conversations = undefined
@@ -524,8 +552,9 @@ export const slackAdapter = (options: SlackAdapterOptions): MessengerAdapter => 
     resolve: async (typed) => {
       const held = await conversationOf(typed).catch(async (error: unknown) => {
         if (!isCliError(error) || error.code !== "not_found" || CONVERSATION_ID.test(typed.trim())) throw error
-        const person = await findPerson(typed).catch(() => {
-          throw error
+        // Only "no such person" says there is no such chat; an outage, or two people of that name, is its own answer.
+        const person = await findPerson(typed).catch((why: unknown) => {
+          throw isCliError(why) && why.code === "not_found" ? error : why
         })
         if (person.id === me.user) throw error
         return { id: person.id, is_im: true, user: person.id } as Conversation
@@ -573,6 +602,7 @@ export const slackAdapter = (options: SlackAdapterOptions): MessengerAdapter => 
       let late = false
       const until = now() + INBOX_ASK_MS
       threadsLeft = 0
+      rootsUnseen = 0
       for (const one of asked) {
         if (done > 0 && now() >= until) {
           late = true
@@ -614,6 +644,9 @@ export const slackAdapter = (options: SlackAdapterOptions): MessengerAdapter => 
             ]
           : []),
         ...(threadsLeft > 0 ? [`time ran out: new replies in ${threadsLeft} of your threads were not read`] : []),
+        ...(rootsUnseen > 0
+          ? [`new replies in the older threads of ${rootsUnseen} busy channels were not looked for`]
+          : []),
         ...(groupsRefused ? [`a mention of a user group you are in was not counted: ${groupsRefused}`] : []),
       ]
       return { items, hasMore: left.length > 0, ...(left.length ? { left } : {}) }
@@ -621,7 +654,7 @@ export const slackAdapter = (options: SlackAdapterOptions): MessengerAdapter => 
     chats: async ({ limit, offset }) => {
       const all = (await listed()).map((one) => chatOf(one, names))
       const end = limit === undefined ? all.length : offset + limit
-      return { items: all.slice(offset, end), hasMore: all.length > end }
+      return { items: all.slice(offset, end), hasMore: all.length > end, omits: archived.map((one) => one.id) }
     },
     history: async (chat, { limit, before }) => {
       const chatId = await idOf(chat)

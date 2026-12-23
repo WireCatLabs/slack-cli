@@ -89,7 +89,8 @@ Set the messenger's `speechModels` to `parakeet-v3`.
   - `polls`, `stickers`, `bot`, `topics`, `calls`: Slack has no such thing for a user token.
 - **Last activity:** `users.conversations` gives no `latest`, so a listed chat's `lastMessageAt` is unknown and
   `messages sync --all` reads every chat it lists. Archived channels are left out of the list
-  (`exclude_archived`). No cheap source of last activity was found for a user token: `conversations.info` would cost a
+  and named in `omits`, so the store marks none of them, nor any chat the list lacks, as left: `store clear --left`
+  would delete their history. No cheap source of last activity was found for a user token: `conversations.info` would cost a
   call per chat at the profile's pace.
 - **Writes** (`src/slack/writes.ts`): `chat.postMessage`, `chat.update`, `chat.delete`, `reactions.add|remove`,
   `pins.add|remove`, `conversations.mark`, `conversations.open`, `chat.getPermalink`, `conversations.join|leave`, and
@@ -110,7 +111,8 @@ Set the messenger's `speechModels` to `parakeet-v3`.
   leave that finds it done (`already_pinned`, `no_pin`, `message_not_found`, `already_reacted`, `not_in_channel`) is
   the outcome asked for. So a delete of a message that is not there answers as done.
 - **A file's message shows late:** Slack may share a file a moment after `files.completeUploadExternal`. The chat is
-  read three times for it; then the answer stands in for the message, under the first file's id.
+  read three times for it, for at most 5 seconds; then the answer stands in for the message, under the first file's
+  id. The stand-in is not saved to the copy, and a delete of an id that is no `ts` is refused.
 - **Slack's refusals with a reason** (`src/reasons.ts`, each code from the method's page): `message.not-yours`
   (`cant_update_message`, `cant_delete_message`), `message.edit-window-closed`, `message.too-long`,
   `chat.not-joined` (`not_in_channel`), `chat.archived` (`is_archived`), `chat.restricted` (`restricted_action*`).
