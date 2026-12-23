@@ -112,6 +112,7 @@ describe("a write that stops part way", () => {
     const error = errorOf(await slk(service, ...words))
     expect(error.code).toBe("permission_error")
     expect(error.message).toContain(`deleted before that: ${ts(1)}`)
+    expect(error.details).toMatchObject({ deleted: [ts(1)] })
     expect(service.workspace.messages[GENERAL]?.map((one) => one.text)).toEqual(["b", "c"])
   })
 
@@ -126,7 +127,9 @@ describe("a write that stops part way", () => {
           : service.fetch(input, init)) as Fetch,
     }
     const words = ["reactions", "remove", "general", ts(1)]
-    expect(errorOf(await slk(second, ...words)).message).toContain("removed before that: eyes")
+    const error = errorOf(await slk(second, ...words))
+    expect(error.message).toContain("removed before that: eyes")
+    expect(error.details).toMatchObject({ removed: ["eyes"] })
     expect((await slk(second, ...words)).code).toBe(0)
     expect(service.workspace.messages[GENERAL]?.[0]?.reactions).toEqual([])
   })

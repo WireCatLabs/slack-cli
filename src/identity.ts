@@ -16,7 +16,8 @@ export const IDENTITY: AppIdentity = {
   issues: "https://github.com/WireCatLabs/slack-cli/issues/new",
   messenger: true,
   contentLanguages: ["en", "ru"],
-  errors: { reasons: REASONS },
+  // The messages and reactions a write that stopped part way already took.
+  errors: { reasons: REASONS, details: ["deleted", "removed"] },
 }
 
 // What `wcat` and WireCat Desktop show before the tool is installed. The bin passes it to wcatStart before anything
