@@ -1,3 +1,8 @@
+### Changed — may break callers
+
+- **`slk session end` says when the keyring is locked**, instead of answering that there was no sign-in (cli-core 3.23.0).
+  Watch for: a script that runs on after `session end` now gets exit 12 here, not 0.
+
 ### Added
 
 - **`slk store compact`** (cli-core 3.22.2) gives the local store's free space back and makes a cold search faster. It
@@ -15,7 +20,6 @@
 - **Your own reaction is in the local copy at once** (cli-core 3.23.0). It was there only after the chat was read again.
 - **A deleted message leaves nothing it said in the local copy**: its quote, file names, links and reactions stayed
   (cli-core 3.23.0). Deleting a message also works on Node 26.14 (cli-core 3.22.15).
-- **`slk session end` says when the keyring is locked**, instead of answering that there was no sign-in (cli-core 3.23.0).
 - **A Slack outage is reported as one**, not as a locked keyring (cli-base 3.9.0).
 - **`slk store reset`, `restore` and `recover` no longer lose data** when they are stopped half-way or another program
   writes at the same moment (cli-core 3.23.0).
