@@ -252,6 +252,7 @@ const SHARED_ROWS: string[][] = [
   ["search runs"],
   ["search runs", "--limit"],
   ["search runs", "--page"],
+  ["search all", "--no-rerank"],
   ["store clear", "--allow-dangerous"],
   ["sends list", "--limit"],
   ["sends list", "--page"],
