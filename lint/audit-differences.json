@@ -6,40 +6,5 @@
     "reason": "slk takes --order <recent|name> as tg, wa and max do; wcat alone takes <recent|start>. The fix is wcat's or the vocabulary's, not slk's.",
     "review_after": "2027-01-23",
     "expected": "slk: <recent|name>, max: <recent|name>, tg: <recent|name>, wa: <recent|name>, wcat: <recent|start>"
-  },
-  {
-    "group": "slk",
-    "rule": "same-entity-schema",
-    "target": "entity message",
-    "reason": "cli-core 3.4.1 (cli-core#3485) marks a server find not stored and adds messages sync --query. slk is on 3.4.1 first; tg and max follow the same day, wa when it moves to 3.4.1.",
-    "review_after": "2026-12-06"
-  },
-  {
-    "group": "slk",
-    "rule": "same-entity-schema",
-    "target": "entity message_context",
-    "reason": "cli-core 3.4.1 (cli-core#3485) marks a server find not stored and adds messages sync --query. slk is on 3.4.1 first; tg and max follow the same day, wa when it moves to 3.4.1.",
-    "review_after": "2026-12-06"
-  },
-  {
-    "group": "slk",
-    "rule": "same-entity-schema",
-    "target": "entity message_sync",
-    "reason": "cli-core 3.4.1 (cli-core#3485) marks a server find not stored and adds messages sync --query. slk is on 3.4.1 first; tg and max follow the same day, wa when it moves to 3.4.1.",
-    "review_after": "2026-12-06"
-  },
-  {
-    "group": "slk",
-    "rule": "same-entity-schema",
-    "target": "entity message_write",
-    "reason": "cli-core 3.4.1 (cli-core#3485) marks a server find not stored and adds messages sync --query. slk is on 3.4.1 first; tg and max follow the same day, wa when it moves to 3.4.1.",
-    "review_after": "2026-12-06"
-  },
-  {
-    "group": "slk",
-    "rule": "same-entity-schema",
-    "target": "entity store_export",
-    "reason": "cli-core 3.4.1 (cli-core#3485) marks a server find not stored and adds messages sync --query. slk is on 3.4.1 first; tg and max follow the same day, wa when it moves to 3.4.1.",
-    "review_after": "2026-12-06"
   }
 ]

@@ -134,6 +134,10 @@ export const slackAdapter = (options: SlackAdapterOptions): MessengerAdapter => 
     if (directory && left.length > FEW) return
     for (const id of left) await person(id).catch(quietlyMissing)
   }
+  const knownMember = (id: string) => {
+    const user = people.get(id)
+    return user ? memberOf(user) : { id, name: null, username: null }
+  }
 
   const everyone = async (): Promise<User[]> => {
     const found: User[] = []
@@ -537,11 +541,16 @@ export const slackAdapter = (options: SlackAdapterOptions): MessengerAdapter => 
       )
       if (channel.user) await learn([channel.user])
       const chat = chatOf(channel, names)
-      const members =
-        channel.is_im && channel.user
-          ? [memberOf(await person(channel.user)), ...(me.user ? [memberOf(await person(me.user))] : [])]
-          : null
-      return { ...chat, members }
+      if (channel.is_im && channel.user)
+        return {
+          ...chat,
+          members: [memberOf(await person(channel.user)), ...(me.user ? [memberOf(await person(me.user))] : [])],
+        }
+      const answer = await slack("conversations.members", { channel: id, limit: PAGE }, membersAnswer)
+      // A part of a large channel would read as all of it; `chats members list` pages through the rest.
+      if (nextCursor(answer)) return { ...chat, members: null }
+      await learn(answer.members)
+      return { ...chat, members: answer.members.map(knownMember) }
     },
     logout: async () => {},
     close: async () => {},
@@ -677,9 +686,7 @@ export const slackAdapter = (options: SlackAdapterOptions): MessengerAdapter => 
       await learn(shown)
       return {
         chatId,
-        items: shown.map((id) =>
-          people.has(id) ? memberOf(people.get(id) as User) : { id, name: null, username: null },
-        ),
+        items: shown.map(knownMember),
         hasMore: ids.length > end,
         participantsCount: ids.length,
       }
